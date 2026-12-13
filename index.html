@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ateliers scientifiques pour collégiens</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#10213a,#eef2f8);--soft:light-dark(#53627a,#a9b4c6);--line:light-dark(#dfe4ec,#26324a);--card:light-dark(#f4f6fa,#16203a);--a1:#ffd23f;--a2:#3b6cff;--a3:#ff5a36;--on1:#10213a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ink);color:var(--bg);padding:28px 0 0}
+:root{--hero-ink:light-dark(#ffffff,#0f1626)}
+.hero p.k{margin:0 0 10px;color:#c9d3e3;font-size:14px}
+.hero h1{font-size:clamp(34px,7vw,52px);color:#fff;max-width:14ch}
+.hero .lead{color:#dbe2ee;max-width:56ch;margin:14px 0 0}
+.hero svg{display:block;width:100%;height:clamp(120px,24vw,220px);margin-top:18px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 26px}
+.pills a{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:30px;text-decoration:none;font-weight:700;color:#10213a;font-size:15px}
+.pills b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#10213a;color:#fff;font-family:Unbounded,sans-serif;font-size:14px}
+.pills small{font-weight:600;opacity:.75}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <p class="k">Animés à l'Institut Montsouris, Paris</p>
+    <h1>Ateliers scientifiques pour collégiens</h1>
+    <p class="lead">Des ateliers d'une heure, déjà testés, pour donner le goût des sciences. Pour chacun : le déroulé minute par minute, et le matériel à cocher la veille.</p>
+  </div>
+  <svg id="wave" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-label="Une onde de plus en plus rapide, une couleur par atelier"></svg>
+  <div class="wrap">
+    <nav class="pills" id="pills"></nav>
+  </div>
+</header>
+
+<style>
+.at{padding:40px 0 48px;border-top:10px solid var(--c)}
+.at .top{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.at .top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
+.tag{display:inline-block;background:var(--c);color:var(--tc);font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;margin-bottom:12px}
+.at h2{font-size:clamp(30px,6vw,46px)}
+.pari{margin:0;background:var(--c);color:var(--tc);padding:18px 20px;border-radius:14px;font-size:17px}
+.pari span{display:block;font-weight:700;font-size:14px;opacity:.8;margin-bottom:4px}
+.cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:30px}
+@media(min-width:900px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.at h3{font-size:20px;margin:0 0 14px}
+.bar{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:0 0 16px;gap:2px}
+.bar i{background:var(--c);opacity:.35}.bar i:nth-child(odd){opacity:.85}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;background:var(--card);border-radius:14px;padding:14px}
+.steps .t{font-family:Unbounded,sans-serif;font-size:15px;line-height:1.2}
+.steps .t small{display:block;font-family:Inter,sans-serif;color:var(--soft);font-size:13px;margin-top:4px}
+.steps h4{margin:0 0 4px;font-size:17px}
+.steps p{margin:6px 0 0}
+.say{border-left:4px solid var(--c);padding-left:10px;font-style:italic}
+.help{color:var(--soft);font-size:15px}
+.ret{margin-top:22px;border:2px solid var(--c);border-radius:14px;padding:16px 18px}
+.ret ol{margin:8px 0 0;padding-left:22px}.ret li{margin:4px 0}
+.side{display:grid;gap:22px;align-content:start}
+.mat{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.mat li{border-bottom:1px solid var(--line)}
+.mat label{display:flex;gap:12px;align-items:flex-start;padding:10px 2px;min-height:44px;cursor:pointer}
+.mat input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--c2);flex:none}
+.mat input:checked+span{text-decoration:line-through;color:var(--soft)}
+.mat em{display:block;font-style:normal;color:var(--soft);font-size:14px}
+.count{font-size:14px;color:var(--soft);margin:-8px 0 10px}
+.reset{font:inherit;font-size:14px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;margin-top:10px;cursor:pointer}
+.box{background:var(--card);border-radius:14px;padding:16px 18px}
+.box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
+.note{font-size:14px;color:var(--soft);margin:8px 0 0}
+:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+</style>
+<main id="ateliers"></main>
+
+<style>
+footer{background:var(--ink);color:#dbe2ee;padding:32px 0 40px;margin-top:10px}
+footer h3{color:#fff;font-size:20px;margin-bottom:12px}
+footer ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+footer a{color:#fff;font-weight:600}
+footer p{font-size:14px;color:#a9b4c6;margin:18px 0 0}
+</style>
+<footer>
+  <div class="wrap">
+    <h3>Liens utiles</h3>
+    <ul>
+      <li><a href="https://claude.ai/artifact/TXuQXypBYEpj4CmSAwBqpe">Partitions et fiches à imprimer (bouteilles)</a></li>
+      <li><a href="https://claude.ai/artifact/MjsJ5eUc7iyB7qsKxkjrGi">Doc de préparation de l'atelier bouteilles</a></li>
+      <li><a href="https://www.szynalski.com/tone-generator/">Générateur de son en ligne (szynalski.com)</a></li>
+      <li><a href="https://www.fizziq.org/">FizziQ, l'appli de mesure</a> · <a href="https://fizziqweb.web.app">FizziQ Web, pour projeter</a></li>
+    </ul>
+    <p>Les cases cochées restent enregistrées sur cet appareil seulement.</p>
+  </div>
+</footer>
+
+<script>
+{
+const INK='#10213a',W='#fff';
+const AT=[
+{id:'ponts',c:'#ff9ec4',c2:'#d63d83',tc:INK,st:'Fait',title:'Le pont en guimauves',meta:'1 h',
+pari:'Avec des guimauves et des cure-dents, construire le pont qui porte le plus de pièces. Puis le casser, comprendre pourquoi, et en construire un meilleur.',
+retT:'Les 6 lois à emporter',
+ret:['Le poids est une force vers le bas (P = m × g). Question : où passe-t-elle pour arriver aux appuis ?','Pour qu\'un pont tienne, les forces s\'équilibrent : les appuis repoussent autant que le poids tire. Question : et si la charge est de travers ?','Quand le pont plie, le dessus est écrasé (compression) et le dessous est étiré (traction). Question : quelle partie de ton pont est tirée ?','Le triangle est la seule forme indéformable : un carré devient un losange. Question : et si tu ajoutes une diagonale ?','Pression = force ÷ surface : des appuis larges portent mieux. Question : pourquoi les raquettes empêchent de s\'enfoncer ?','Une structure casse toujours à son point faible, ici les jonctions. Question : où ton pont a-t-il cassé ?'],
+extraT:'La démarche de l\'ingénieur',extra:['Construire, observer la rupture, changer une seule chose, retester : le deuxième pont est presque toujours meilleur.','Pour aller plus loin : des guimauves laissées une nuit à l\'air durcissent, et le pont tient beaucoup plus.'],
+mat:[['Guimauves'],['Cure-dents'],['Pièces de monnaie','pour charger le pont'],['Deux appuis','piles de livres ou deux tables'],['La page du défi','mombrite.com, Marshmallow Bridge Challenge']],
+link:['https://www.mombrite.com/marshmallow-bridge-challenge/','La page du défi (en anglais)']},
+
+{id:'iphone',c:'#19b4c8',c2:'#0e8796',tc:INK,st:'Fait',title:'Archéologues de l\'an 3026',meta:'1 h · iPhone SE 2020 et HP EliteBook 820',
+pari:'On a retrouvé deux objets mystérieux, un gros et un petit. Mission : trouver leurs organes (cœur, cerveau, mémoire, yeux, bouche, muscle) et trancher : sont-ils de la même famille ?',
+steps:[
+{t:'0:00',d:7,h:'Les objets mystères',p:'Objets posés fermés. « À quoi ça servait ? » : noter toutes les hypothèses. Pari sur le nombre de vis de l\'iPhone. Presser le bouton Home allumé puis éteint : il ne s\'enfonce jamais, c\'est le vibreur qui imite le clic.'},
+{t:'0:07',d:8,h:'On ouvre le PC',p:'Capot du dessous (loquets ou vis cruciformes), débrancher sa batterie. À montrer : le ventilateur et son caloduc, la RAM et le SSD qu\'on retire, la carte Wi-Fi dont les fils montent vers les antennes de l\'écran.'},
+{t:'0:15',d:7,h:'Ouvrir l\'iPhone devant tout le monde',p:'2 vis pentalobe, 1 à 2 min de sèche-cheveux, ventouse au-dessus du bouton Home, médiator enfoncé de 2 à 3 mm maximum, côté gauche puis haut. L\'ouvrir comme un livre vers la droite, sans dépasser 90°. Plaque tri-point, et débrancher la batterie avant tout.',s:'« Apple utilise des vis à 5 branches qu\'on ne trouve dans aucune boîte à outils. On va quand même y arriver. »',x:'Si l\'écran résiste plus de 5 min, l\'adulte finit l\'ouverture.'},
+{t:'0:22',d:23,h:'Deux postes, on échange à mi-temps',p:'À l\'iPhone avec l\'adulte : batterie, vibreur, haut-parleur, caméras, et la spirale de recharge sans fil. Au PC en autonomie. Chaque pièce est scotchée sur le carton avec son nom et son organe.',x:'Faire tourner les rôles : les mains, le lecteur du guide, le gardien des vis, le carton. On a aussi le droit de juste regarder.'},
+{t:'0:45',d:10,h:'Même famille ?',p:'On cherche les jumeaux : batterie et batterie, barrette de RAM et RAM empilée sur la puce, SSD et puce mémoire, pavé tactile et écran tactile, webcam et caméras. Sans jumeau : le ventilateur du PC, le vibreur et les capteurs de l\'iPhone.',s:'« L\'iPhone n\'a pas de ventilateur : il consomme des dizaines de fois moins. »'},
+{t:'0:55',d:5,h:'Le verdict',p:'L\'iPhone est un ordinateur en miniature, avec plus de sens que son ancêtre. On compte les vis pour le pari, chacun dit ce qui l\'a surpris, inventaire des outils.',s:'« Le PC s\'ouvre avec un tournevis ordinaire, l\'iPhone a des vis spéciales et de la colle. Pourquoi ? »'}],
+ret:['Un téléphone est un ordinateur en miniature, empilé en couches.','La puce A13 a 8,5 milliards de transistors, plus que d\'humains sur Terre.','Ses 3 Go de mémoire vive font environ 800 000 fois celle de l\'ordinateur d\'Apollo 11.','L\'écran tactile sent le doigt parce que le corps conduit l\'électricité.'],
+extraT:'Manips pour les temps morts',extra:['Une goutte d\'eau sur un écran blanc fait loupe : des points rouges, verts et bleus.','Une télécommande pointée vers la caméra selfie : on voit l\'infrarouge.','Doigt, ongle, gant, cuillère : qu\'est-ce qui fait réagir l\'écran ?','Un trombone autour de l\'iPhone fermé repère les aimants.','Avec phyphox, un téléphone lâché sur un coussin affiche une accélération nulle pendant la chute.'],
+mat:[['iPhone SE 2020 et HP EliteBook 820'],['Tournevis pentalobe','sans lui, impossible d\'ouvrir l\'iPhone'],['Embout tri-point Y000 et tournevis cruciforme'],['Ventouse, médiators ou carte plastique'],['Sèche-cheveux'],['Grand carton, scotch, feutre'],['Trombone, verre d\'eau, télécommande'],['Le guide iFixit ouvert','remplacement de la batterie, iPhone SE 2020']],
+rule:'Sécurité : ne jamais percer, plier ni forcer la batterie. Si elle est gonflée, ne pas ouvrir. PC débranché. Compter les outils au début et à la fin, médiators plutôt que cutters. Batterie, aimants, pile et vis repartent avec l\'adulte. Pas de photos des jeunes.',
+link:['https://www.ifixit.com/Guide/iPhone+SE+2020+Battery+Replacement/133814','Guide iFixit : batterie de l\'iPhone SE 2020']},
+
+{id:'son',c:'#ffd23f',c2:'#c99a00',tc:INK,st:'Fait',title:'L\'atelier son',meta:'1 h',
+pari:'Un son, c\'est quoi ? Avant chaque expérience, chacun parie, puis on mesure pour savoir qui avait raison.',
+steps:[
+{t:'0:00',d:10,h:'Devine le son',p:'Faire écouter 5 sons, chacun devine ce que c\'est.',s:'« Au fait, un son, c\'est quoi ? »'},
+{t:'0:10',d:10,h:'Le son, c\'est une vibration',p:'Main sur la gorge : dire « aaa », puis chuchoter. Riz sur le film tendu du saladier, enceinte collée contre, musique avec des basses : le riz saute, plus haut quand c\'est plus fort.',s:'« Un son vient toujours d\'un objet qui vibre. »'},
+{t:'0:20',d:20,h:'Grave ou aigu ? (en option)',p:'En option, car les bouteilles reviennent à l\'atelier suivant. Pari : la bouteille la plus remplie sonne-t-elle plus grave ou plus aiguë ? Souffler, mesurer avec FizziQ. Règle au bord de la table : plus la partie qui dépasse est courte, plus c\'est aigu.',s:'« Aigu = fréquence élevée, en hertz. »',x:'Sans bouteilles ni règle : siffler ou chanter grave puis aigu devant FizziQ, et lire la fréquence.'},
+{t:'0:40',d:12,h:'Jusqu\'où j\'entends ?',p:'Chacun note la fréquence où il pense ne plus rien entendre. Générateur, volume bas, sons courts, de 8 000 à 20 000 Hz par paliers de 1 000 : main levée quand on n\'entend plus. Tester l\'adulte aussi.',s:'« On entend de 20 à 20 000 Hz environ. Les aigus se perdent avec l\'âge. »'},
+{t:'0:52',d:8,h:'Le Juste Décibel',p:'Classer ensemble, du plus faible au plus fort, puis donner les valeurs : chuchotement 20 dB, conversation 60 dB, métro 90 dB, concert 110 dB, avion au décollage 140 dB.',s:'« Dès 80 dB, l\'oreille peut s\'abîmer : on baisse le volume et on fait des pauses. »'}],
+ret:['Un son vient d\'un objet qui vibre.','Aigu = fréquence élevée, en hertz (Hz).','On entend à peu près de 20 à 20 000 Hz, et on perd les aigus avec l\'âge.','Dès 80 dB, on protège ses oreilles.'],
+mat:[['Ordinateur + enceinte','pour les sons et le générateur'],['5 sons pour le blind test'],['Saladier, film étirable, riz'],['4 ou 5 bouteilles en plastique identiques + eau','en option'],['Une règle','en option'],['Téléphone avec FizziQ']],
+rule:'Toujours : prévenir avant un son aigu ou fort, volume bas, chacun a le droit de ne pas écouter, on ne se moque jamais d\'un pari faux.',
+link:['https://www.szynalski.com/tone-generator/','Le générateur de son']},
+
+{id:'bouteilles',c:'#3b6cff',c2:'#3b6cff',tc:W,st:'Fait',title:'Le blind test des bouteilles',meta:'1 h · 5 à 6 élèves',
+pari:'« Aucun de nous n\'est musicien. Avec des bouteilles d\'eau et un peu de physique, peut-on jouer des airs que tout le monde reconnaît ? »',
+steps:[
+{t:'0:00',d:6,h:'Le pari et le dessin du son',p:'FizziQ en Fréquence fondamentale : siffler grave, aigu, puis une note qui monte. Siffler « Au clair de la lune » : la courbe fait des marches.',s:'« Une partition, c\'est un graphique : le temps vers la droite, la fréquence vers le haut. »',x:'Si la courbe saute partout, siffler plus près du micro.'},
+{t:'0:06',d:6,h:'Souffler, et le premier pari',p:'Bouteilles vides, souffle doux, « hou ». Pari : plus d\'eau, plus grave ou plus aigu ? Remplir le la jusqu\'à son trait et comparer.',s:'« Ce n\'est pas l\'eau qui chante, c\'est l\'air au-dessus. Moins d\'air, plus aigu. »',x:'Pas de son ? Souffler moins fort.'},
+{t:'0:12',d:12,h:'L\'accordage',p:'Chacun remplit jusqu\'à son trait. L\'animateur joue sa note au générateur, l\'élève souffle, ajuste l\'eau. Tout près, le « wouwouwou » ralentit : ce sont les battements. Une mesure FizziQ par bouteille.',s:'« Plus le wouwouwou est lent, plus vous êtes proches. »'},
+{t:'0:24',d:24,h:'Le concert mystère',p:'Partitions sans titre, chacun surligne sa note. Ordre : B, C, E, F, puis G (Bella ciao) en final. Le groupe devine mesure par mesure. Air trouvé : on le rejoue devant FizziQ.',s:'« Regardez : la courbe a la même forme que la partition. »',x:'Si personne ne trouve : un indice, puis le titre.'},
+{t:'0:48',d:10,h:'Pourquoi on reconnaît un air',p:'Fredonner un air grave puis aigu. Taper le rythme de « Jingle Bells » sans notes. Au générateur, 220 puis 440 Hz : même note. Le fa grave et le la grave, impossibles avec les bouteilles, ont été joués une octave plus haut.',s:'« Une octave, c\'est la fréquence × 2. Un air, ce sont des rapports entre les notes, et un rythme. »'},
+{t:'0:58',d:2,h:'Clôture',p:'Les 4 découvertes au tableau, chacun dit ce qui l\'a surpris.'}],
+ret:['Grave en bas, aigu en haut : la partition dessine les fréquences.','C\'est l\'air qui vibre : moins d\'air, son plus aigu.','Une note = une fréquence en hertz. L\'oreille sait comparer.','Octave = fréquence × 2. Un air = des rapports entre notes + un rythme.'],
+table:true,
+mat:[['6 bouteilles en verre de 75 cl, identiques'],['Eau et un broc','plus une éponge'],['Scotch et feutre','un trait au niveau de chaque note'],['Téléphone avec FizziQ','mode Fréquence fondamentale'],['Ordinateur + enceinte','pour le générateur de son'],['Partitions A à G (2 pages)'],['Fiche élève « Accorde ta bouteille »'],['La fiche animateur'],['Surligneurs']],
+rule:'Corrigé : A Au clair de la lune · B Frère Jacques · C Ode à la joie · D Jingle Bells · E et F deux thèmes originaux · G Bella ciao.',
+link:['https://claude.ai/artifact/MjsJ5eUc7iyB7qsKxkjrGi','Le doc de préparation']},
+
+{id:'coeur',c:'#e63950',c2:'#e63950',tc:W,st:'Fait',title:'La fréquence cardiaque',meta:'1 h · défi FizziQ de La main à la pâte',
+pari:'Nicolas veut une licence de rugby : le médecin lui fait passer le test de Ruffier. Saurez-vous mesurer votre propre cœur, avec un simple téléphone posé sur la poitrine ?',
+steps:[
+{t:'0:00',d:8,h:'Comment on écoute un cœur ?',p:'Raconter l\'histoire de Nicolas. Comment surveille-t-on le cœur : stéthoscope, pouls, électrocardiogramme ? Chacun cherche son pouls au poignet ou au cou. Est-il régulier ?'},
+{t:'0:08',d:10,h:'Explorer FizziQ',p:'Accéléromètre, en accélération absolue. Au repos, l\'écran affiche environ 9,8 m/s². Allongé, téléphone posé sur la poitrine : après les premières secondes agitées, de petits pics réguliers apparaissent. Ce sont les battements du cœur.',x:'Respirer calmement, sans grandes inspirations : elles bougent la poitrine et brouillent les pics.'},
+{t:'0:18',d:12,h:'Le cœur au repos',p:'Allongé et calme, on enregistre. On garde la partie utile, échelle automatique, puis on place le curseur sur les pics et on compte les battements sur un court intervalle. Une règle de trois donne les battements par minute.',s:'« 7 battements en 5,56 s, ça fait 7 × 60 ÷ 5,56, soit environ 76 battements par minute. Pas besoin d\'attendre une minute entière. »',x:'Trop de bruit ? On change la place du téléphone. Sinon, importer un enregistrement préparé à l\'avance.'},
+{t:'0:30',d:15,h:'Et après l\'effort ?',p:'Pari : de combien le cœur va-t-il accélérer ? 30 flexions complètes en 45 secondes, puis mesure tout de suite (F2), et encore une minute après, allongé (F3). Ceux qui veulent calculent leur indice de Ruffier : (F1 + F2 + F3 − 200) ÷ 10.',x:'Les flexions sont au choix. On peut aussi mesurer quelqu\'un d\'autre.'},
+{t:'0:45',d:10,h:'Repos, effort, récupération',p:'On compare les trois mesures de chacun. Le cœur accélère à l\'effort, puis ralentit : en combien de temps revient-il au repos ?',s:'« À l\'effort, les muscles ont besoin de plus de sang : le cœur bat plus vite. »'},
+{t:'0:55',d:5,h:'Le message à emporter',p:'Un signal qui se répète régulièrement est périodique. Au tableau : période, fréquence, battements par minute.'}],
+ret:['Un signal périodique répète le même motif. La période T est la durée d\'un motif, et la fréquence f = 1/T, en hertz.','La fréquence cardiaque se compte en battements par minute (bpm).','Le pouls, c\'est l\'artère qui vibre au passage du sang.','À l\'effort, les muscles réclament plus de sang : le cœur accélère.'],
+extraT:'Pour aller plus loin',extra:['Au repos, un adulte est en général entre 55 et 90 bpm.','D\'autres façons de mesurer : le pouls au poignet ou au cou, la ceinture cardio, les capteurs lumineux des montres.'],
+mat:[['Téléphones avec FizziQ','accéléromètre, accélération absolue'],['De quoi s\'allonger','tapis ou bancs'],['Un chronomètre','pour les 30 flexions en 45 s'],['Papier et crayon','ou le cahier d\'expérience de FizziQ'],['Une calculatrice'],['Un enregistrement de secours','si les mesures sont trop bruitées']],
+rule:'Pas de compétition : l\'âge, le sexe, la condition physique et la morphologie changent tous la fréquence cardiaque. Une mesure au téléphone n\'est pas un diagnostic.',
+link:['https://fondation-lamap.org/sites/default/files/sequence_pdf/frequence-cardiaque-defi.pdf','Le défi « La fréquence cardiaque » (PDF)']},
+
+{id:'dauphins',c:'#0b6e8a',c2:'#0b6e8a',tc:W,st:'Fait',title:'Comment parlent les dauphins ?',meta:'1 h · exposé',
+pari:'Un exposé sur la communication des dauphins : comment se parle-t-on sous l\'eau, quand on ne se voit presque pas ?',
+retT:'Les points clés de l\'exposé',
+ret:['Sous l\'eau, la lumière porte mal mais le son porte loin : les dauphins communiquent surtout avec des sons.','Trois grandes familles de sons : les sifflements, les clics d\'écholocation et les sons pulsés, en rafales.','Chaque grand dauphin a son sifflement signature, un peu comme un prénom. Les autres peuvent l\'imiter pour l\'appeler.','L\'écholocation : un clic part, l\'écho revient, et le dauphin « voit » avec le son. Beaucoup de ces clics sont des ultrasons, trop aigus pour nos oreilles.','Pour les étudier, on écoute avec un hydrophone, et on regarde les sons sur un spectrogramme.','Savoir d\'où vient un son enregistré est difficile : un chercheur vérifie toujours avant de conclure.'],
+extraT:'Note',extra:['Fiche reconstituée à partir du thème de l\'exposé.'],
+mat:[['Ordinateur et vidéoprojecteur'],['Une enceinte','pour faire écouter les sons'],['Des enregistrements de dauphins'],['Des spectrogrammes à montrer'],['Un hydrophone ou un enregistreur sous-marin','en option']]},
+
+{id:'experiences',c:'#ff9f43',c2:'#c96a10',tc:INK,st:'Fait',title:'Petites expériences',meta:'1 h · une matière bizarre, des bateaux, du poivre, de l\'électricité statique',
+pari:'« Aujourd\'hui : une matière bizarre, des bateaux à construire et des objets qu\'on déplace sans les toucher. On essaie, et on change ce qui ne marche pas. »',
+steps:[
+{t:'0:00',d:3,h:'Accueil',p:'La phrase du pari, et c\'est parti. Pas de longue introduction.'},
+{t:'0:03',d:13,h:'L\'oobleck, la matière bizarre',p:'Chacun verse 2 petits gobelets de Maïzena dans son bol, puis environ 1 gobelet d\'eau petit à petit, en mélangeant. Trois défis : le doigt enfoncé lentement, un petit coup rapide, une boule serrée puis la main qu\'on ouvre.',s:'« Des grains d\'amidon sont mélangés à l\'eau. Quand on force brusquement, ils se bloquent entre eux ; doucement, le mélange coule. »',x:'Trop liquide : un peu de Maïzena. Trop sec : quelques gouttes d\'eau. On ne goûte pas, on évite la poussière de poudre.'},
+{t:'0:16',d:4,h:'Ranger',p:'Les restes vont à la poubelle, jamais dans l\'évier. On essuie les bols, on se lave les mains, on dégage la table.'},
+{t:'0:20',d:20,h:'Le concours du bateau',p:'Même feuille d\'aluminium pour chacun : quel bateau portera le plus de pièces sans couler ni chavirer ? 5 min pour façonner la coque, puis on teste un bateau à la fois en ajoutant les pièces une par une. On améliore (largeur, bords, place des pièces), et deuxième essai : le but est de battre son propre résultat.',s:'« L\'eau pousse le bateau vers le haut. Plus on ajoute de pièces, plus il s\'enfonce. Sa forme doit écarter assez d\'eau avant que l\'eau entre. »',x:'Répartir les pièces évite qu\'il penche. Récupérer et recompter les pièces, remplacer une coque percée.'},
+{t:'0:40',d:5,h:'Le poivre qui fuit',p:'Bateaux retirés, saupoudrer l\'eau de poivre. On touche avec un coton-tige propre, puis avec un coton-tige qui porte une trace de savon. Qu\'est-ce qui change ?',s:'« Le savon diminue la tension à la surface de l\'eau. Ça crée un mouvement qui emporte le poivre. »',x:'Pour refaire : vider, rincer, eau propre. Savon loin des yeux et de la bouche.'},
+{t:'0:45',d:3,h:'Ranger et sécher',p:'Éloigner le bac et le savon. Sécher la table, les mains et le matériel de statique.'},
+{t:'0:48',d:9,h:'L\'électricité statique',p:'Déchirer de tout petits morceaux de papier. On approche un ballon avant de le frotter, puis après l\'avoir frotté sur la laine. Ensuite, faire rouler la canette couchée sans la toucher. S\'il reste du temps : un filet d\'eau très fin.',s:'« Frotter transfère des charges électriques. Le ballon chargé attire certains objets sans les toucher. »',x:'Effet faible ? Essayer un autre tissu, puis passer à autre chose. On ne fait pas éclater les ballons.'},
+{t:'0:57',d:3,h:'Fin',p:'Demander : « Quelle expérience voudrais-tu refaire ? Qu\'est-ce que tu changerais ? » On range ensemble quelques objets.'}],
+ret:['Certains mélanges, comme l\'oobleck, coulent doucement mais résistent quand on force vite.','L\'eau pousse un objet vers le haut : la forme d\'un bateau compte autant que sa matière.','Le savon change la tension à la surface de l\'eau.','Frotter un ballon le charge en électricité : il attire des objets sans les toucher.'],
+extraT:'En cas de retard ou si le groupe décroche',extra:['Supprimer le poivre en premier : c\'est un bonus.','En statique, garder seulement les confettis, et éventuellement la canette.','Préserver le concours de bateaux et son deuxième essai : c\'est le cœur de la séance.','Une consigne à la fois, et une explication courte après la manip.'],
+mat:[['Maïzena','un paquet de 400 à 500 g'],['2 bols, 2 cuillères, des gants'],['Un petit gobelet pour doser'],['Papier aluminium','des feuilles d\'environ 25 × 25 cm, toutes identiques'],['20 à 30 pièces de même valeur','dans une boîte fermée'],['Un grand bac rectangulaire','30 à 40 cm de long au moins'],['Une bouteille vide','pour l\'eau du robinet'],['Poivre, liquide vaisselle, 4 cotons-tiges'],['Un paquet de ballons'],['Une canette vide, rincée et sèche'],['Une feuille d\'essuie-tout ou de papier fin'],['Un vêtement en laine ou en polaire'],['Protection de table, sopalin, torchon'],['Sac poubelle et sac étanche','pour rapporter les bols et le bac mouillés']],
+rule:'En arrivant, vérifier avec l\'équipe : ballons en latex, petites pièces et gants adaptés au groupe. L\'objectif n\'est pas de tout faire : c\'est que chacun ait envie de réessayer.'},
+
+{id:'voix',c:'#ff5a36',c2:'#ff5a36',tc:W,st:'Prochain',title:'Ma voix, mon instrument',meta:'1 h · 5 à 6 élèves',
+pari:'« Votre voix est un instrument, comme les bouteilles. Peut-on la mesurer, et réussir à chanter pile une note imposée ? »',
+steps:[
+{t:'0:00',d:6,h:'« Ce n\'est pas ma voix ! »',p:'Des volontaires disent une phrase au dictaphone du téléphone, puis on réécoute. Pari : pourquoi notre voix enregistrée nous paraît-elle bizarre ? Garder la réponse pour la fin.',x:'Personne n\'ose ? L\'animateur s\'enregistre d\'abord.'},
+{t:'0:06',d:10,h:'La voix est une vibration',p:'Main sur la gorge : « aaa », puis chuchoter. Ballon de baudruche gonflé : on pince le col et on l\'étire, il couine. Plus on tire, plus c\'est aigu.',s:'« Dans la gorge, les cordes vocales vibrent comme le col du ballon. Plus elles sont tendues, plus c\'est aigu. »',x:'Le ballon ne couine pas ? Étirer plus, laisser sortir l\'air doucement.'},
+{t:'0:16',d:14,h:'Ma note en hertz',p:'FizziQ en Fréquence fondamentale. Chacun fredonne « mmm » à l\'aise : on lit sa fréquence. Puis la sirène, du plus grave au plus aigu : on note les deux. Enfin, chuchoter : la courbe disparaît.',s:'« Pas de vibration des cordes vocales, pas de note. Votre voix a une fréquence, comme une bouteille. »',x:'Personne n\'est obligé de chanter. Une voix qui déraille, c\'est normal à cet âge : les cordes vocales grandissent.'},
+{t:'0:30',d:12,h:'La bouche, c\'est la bouteille',p:'Sur une même note, chanter « ouuu » puis « iiii » : la courbe reste plate, même fréquence. Pourtant on entend deux voyelles. Puis parler dans un rouleau d\'essuie-tout, ou dans une bouteille vide : la voix change.',s:'« La note vient des cordes vocales. La voyelle vient de la forme de la bouche, une cavité d\'air comme vos bouteilles. C\'est le timbre. »',x:'Bonus : en mode Spectrogramme, le « i » laisse une trace plus haute que le « ou ».'},
+{t:'0:42',d:14,h:'Le défi du juste hertz',p:'Jouer 220 Hz au générateur, le la des bouteilles. Chacun l\'écoute puis la chante, le maître des mesures lit FizziQ : à moins de 5 Hz, 1 point. 2e tour à 196 Hz.',s:'« Voix graves : 110 Hz compte aussi, c\'est la même note une octave en dessous. »',x:'Trop dur ? Tolérance à 10 Hz, ou chanter en même temps que le générateur et écouter les battements.'},
+{t:'0:56',d:4,h:'La réponse du début',p:'Chacun complète sa carte d\'identité vocale.',s:'« Quand tu parles, tu t\'entends aussi par les os du crâne, qui font mieux passer les graves. L\'enregistrement, c\'est ta voix telle que les autres l\'entendent. »'}],
+ret:['La voix vient des cordes vocales qui vibrent.','Chaque voix a une fréquence, en hertz, et une étendue du grave à l\'aigu.','La voyelle dépend de la forme de la bouche, pas de la note : c\'est le timbre.','On s\'entend plus grave que les autres ne nous entendent.'],
+mat:[['Téléphone avec FizziQ','modes Fréquence fondamentale et Spectrogramme'],['Le dictaphone du téléphone'],['Ordinateur + enceinte','pour le générateur de son'],['Un ballon de baudruche par élève','plus quelques-uns en rab'],['2 ou 3 rouleaux d\'essuie-tout vides'],['Une bouteille vide de l\'atelier bouteilles'],['Cartes d\'identité vocale','une par élève : ma note, ma plus grave, ma plus aiguë, mes points'],['Stylos']],
+rule:'À tester la veille : fredonner « mmm » devant FizziQ donne une courbe plus stable que parler. Vérifier aussi que « i » et « ou » se distinguent en Spectrogramme, sinon sauter le bonus.'}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let saved={};try{saved=JSON.parse(localStorage.getItem('ateliers-mat')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ateliers-mat',JSON.stringify(saved))}catch(e){}};
+
+document.getElementById('pills').innerHTML=AT.map(a=>`<a href="#atelier-${a.id}" style="background:${a.c};color:${a.tc}">${esc(a.title)} <small>${esc(a.st.toLowerCase())}</small></a>`).join('');
+
+const HZ=[['do',131],['ré',147],['mi',165],['fa',175],['sol',196],['la',220]];
+const grid=(rows,note,h)=>`<div class="box"><h3>${h}</h3><table style="width:100%;border-collapse:collapse;font-size:15px;text-align:center">${rows.map((r,i)=>`<tr>${r.map(c=>`<td style="padding:4px 0;${i===1?'font-weight:700':''}">${esc(c)}</td>`).join('')}</tr>`).join('')}</table><p class="note">${esc(note)}</p></div>`;
+const extras=a=>(a.table?grid([HZ.map((n,i)=>i+1),HZ.map(n=>n[0]),HZ.map(n=>n[1])],'En hertz. Fa grave (87 Hz) et la grave (110 Hz) : joués avec le fa et le la.','Les 6 bouteilles'):'')
+ +(a.conv?grid([a.conv.map(c=>c[0]),a.conv.map(c=>c[1])],'Distance de chute de la règle, puis temps de réaction : t = √(2d/g).','Règle → temps'):'');
+
+const full=a=>`
+  <div class="top">
+   <div><span class="tag">${esc(a.st)}</span><h2>${esc(a.title)}</h2></div>
+   <p class="pari"><span>Le pari · ${esc(a.meta)}</span>${esc(a.pari)}</p>
+  </div>
+  <div class="cols">
+   <div>
+    ${a.steps?`<h3>Déroulé</h3>
+    <div class="bar" aria-hidden="true">${a.steps.map(s=>`<i style="flex:${s.d}"></i>`).join('')}</div>
+    <ol class="steps">${a.steps.map(s=>`<li><div class="t">${s.t}<small>${s.d} min</small></div><div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p>${s.s?`<p class="say">${esc(s.s)}</p>`:''}${s.x?`<p class="help">${esc(s.x)}</p>`:''}</div></li>`).join('')}</ol>`:''}
+    <div class="ret" ${a.steps?'':'style="margin-top:0"'}><h3>${esc(a.retT||'À retenir')}</h3><ol>${a.ret.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>
+    ${a.extra?`<div class="box" style="margin-top:18px"><h3>${esc(a.extraT)}</h3><ul>${a.extra.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+   </div>
+   <div class="side">
+    <div>
+     <h3>Matériel</h3>
+     <p class="count" id="cnt-${a.id}"></p>
+     <ul class="mat">${a.mat.map((m,i)=>{const k=a.id+'-'+i;return `<li><label><input type="checkbox" data-k="${k}" data-a="${a.id}" ${saved[k]?'checked':''}><span>${esc(m[0])}${m[1]?`<em>${esc(m[1])}</em>`:''}</span></label></li>`}).join('')}</ul>
+     <button class="reset" type="button" data-r="${a.id}">Tout décocher</button>
+    </div>
+    ${extras(a)}
+    ${a.rule?`<div class="box"><p style="margin:0">${esc(a.rule)}</p></div>`:''}
+    ${a.link?`<div class="box"><a href="${esc(a.link[0])}" style="font-weight:700">${esc(a.link[1])}</a></div>`:''}
+   </div>
+  </div>`;
+const todo=a=>`
+  <div class="top"><div><span class="tag">${esc(a.st)}</span><h2>${esc(a.title)}</h2></div>
+  <p class="pari"><span>Fiche à remplir</span>La fiche de cet atelier n'est pas encore écrite.</p></div>`;
+
+document.getElementById('ateliers').innerHTML=AT.map(a=>`
+<section class="at" id="atelier-${a.id}" style="--c:${a.c};--c2:${a.c2};--tc:${a.tc}">
+ <div class="wrap">${a.todo?todo(a):full(a)}</div>
+</section>`).join('');
+
+const count=id=>{const b=[...document.querySelectorAll(`input[data-a="${id}"]`)];const n=b.filter(x=>x.checked).length;document.getElementById('cnt-'+id).textContent=n===b.length?'Tout est prêt.':`${n} sur ${b.length} prêts`};
+AT.filter(a=>!a.todo).forEach(a=>count(a.id));
+document.addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)saved[k]=1;else delete saved[k];save();count(e.target.dataset.a)});
+document.addEventListener('click',e=>{const r=e.target.dataset.r;if(!r)return;document.querySelectorAll(`input[data-a="${r}"]`).forEach(x=>{x.checked=false;delete saved[x.dataset.k]});save();count(r)});
+
+const svg=document.getElementById('wave'),n=AT.length,w=1200/n;
+svg.innerHTML=AT.map((a,i)=>{const x0=i*w,x1=x0+w,f=1+i*0.45;let d='';for(let x=x0;x<=x1+0.1;x+=3){const y=100+70*Math.sin((x-x0)/w*f*2*Math.PI);d+=(x===x0?'M':'L')+x.toFixed(1)+' '+y.toFixed(1)}return `<path d="${d}" fill="none" stroke="${a.c}" stroke-width="9" stroke-linecap="round"/>`}).join('');
+}
+</script>
+</body>
+</html>
