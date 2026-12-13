@@ -191,19 +191,20 @@ extraT:'En cas de retard',extra:['Supprimer le poivre, garder les bateaux et leu
 mat:[['Maïzena, 2 bols, cuillères, gants'],['Papier alu, 20 à 30 pièces, grand bac'],['Poivre, liquide vaisselle, cotons-tiges'],['Ballons, canette, laine, papier fin'],['Protection de table, sopalin, sacs']],
 rule:'Vérifier avec l\'équipe : ballons en latex, petites pièces, gants.'},
 
-{id:'voix',c:'#ff5a36',c2:'#ff5a36',tc:W,st:'Prochain',title:'Ma voix, mon instrument',meta:'1 h · 5 à 6 élèves',
-pari:'La voix est un instrument : peut-on la mesurer, et chanter pile une note imposée ?',
+{id:'voix',c:'#ff5a36',c2:'#ff5a36',tc:W,st:'Prochain',title:'Les empreintes de la voix',meta:'1 h · d\'après le défi « Son pur ou complexe » de La main à la pâte',
+pari:'Un chanteur se plaint : ses « i » sonnent moins riches que ses « o », même chantés aussi fort. Par équipes, trouver pourquoi, puis réussir à enrichir son « i ».',
 steps:[
-{t:'0:00',d:6,h:'« Ce n\'est pas ma voix ! »',p:'S\'enregistrer au dictaphone, réécouter. Pourquoi ça sonne bizarre ? Réponse à la fin.'},
-{t:'0:06',d:10,h:'Une vibration',p:'Main sur la gorge, puis chuchoter. Col d\'un ballon étiré : plus on tire, plus c\'est aigu.',s:'« Les cordes vocales vibrent comme le col du ballon. »'},
-{t:'0:16',d:14,h:'Ma note en hertz',p:'FizziQ en Fréquence fondamentale : chacun fredonne « mmm », puis fait la sirène du plus grave au plus aigu. En chuchotant, la courbe disparaît.',x:'Personne n\'est obligé de chanter.'},
-{t:'0:30',d:12,h:'La bouche, c\'est la bouteille',p:'Même note en « ou » puis en « i » : même fréquence, son différent. Comparer les spectres.',s:'« La note vient des cordes vocales, la voyelle de la forme de la bouche : c\'est le timbre. »'},
-{t:'0:42',d:14,h:'Le juste hertz',p:'220 Hz au générateur : chacun la chante, FizziQ juge. À 5 Hz près, 1 point.',x:'110 Hz compte aussi : même note, une octave en dessous.'},
-{t:'0:56',d:4,h:'La réponse',p:'On s\'entend aussi par les os du crâne, qui font passer les graves : l\'enregistrement, c\'est la voix que les autres entendent.'}],
-ret:['La voix vient des cordes vocales qui vibrent.','Chaque voix a une fréquence et une étendue.','La voyelle, c\'est le timbre : la forme de la bouche.'],
-mat:[['Téléphone avec FizziQ'],['Ordinateur + enceinte'],['Ballons de baudruche'],['Rouleaux d\'essuie-tout vides']],
-rule:'À tester avant : « mmm » donne une courbe plus stable que parler.',
-links:[['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : son pur ou complexe (le « i » et le « o »)'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ'],['https://www.szynalski.com/tone-generator/','Générateur de son']]}
+{t:'0:00',d:5,h:'Le défi du chanteur',p:'Lire le défi, former 2 ou 3 équipes. Pari : pourquoi le « i » serait-il plus pauvre ? Les paris restent au tableau.'},
+{t:'0:05',d:10,h:'La voix, un instrument',p:'Main sur la gorge, puis chuchoter. Col d\'un ballon étiré : il couine, plus aigu quand on tire. FizziQ en Fréquence fondamentale : chacun fredonne « mmm » et lit sa note.',s:'« Les cordes vocales vibrent comme le col du ballon. »'},
+{t:'0:15',d:15,h:'L\'empreinte des voyelles',p:'FizziQ, Spectre sonore. Tenir un « i » pendant l\'enregistrement, puis « o », « a », « ou », « é », en nommant chaque mesure. Compter les pics : le premier est la note, les autres sont des harmoniques. Chaque équipe dessine ses empreintes.',x:'Le spectre est une photo prise au REC : tenir la voyelle sans s\'arrêter.'},
+{t:'0:30',d:15,h:'Jeu : la voyelle mystère',p:'L\'animateur affiche les spectres enregistrés, sans leur nom. Les équipes devinent la voyelle : 1 point par bonne réponse.',s:'« Même note, même volume, et pourtant une empreinte différente : c\'est le timbre. »'},
+{t:'0:45',d:10,h:'Défi final : enrichir le « i »',p:'Chacun cherche à faire apparaître le plus de pics sur son « i » : plus grave, plus aigu, bouche plus ouverte. 1 point par pic gagné.',x:'Personne n\'est obligé de chanter : on peut être détective ou maître des mesures.'},
+{t:'0:55',d:5,h:'Le verdict',p:'Comptage des points, puis retour aux paris du début.',s:'« La forme de la bouche décide quelles harmoniques ressortent, comme l\'air dans les bouteilles. »'}],
+ret:['Volume = amplitude, hauteur = fréquence de la note, timbre = harmoniques.','Les harmoniques sont des multiples entiers de la note : 2 fois, 3 fois…','Le « i » chanté a peu d\'harmoniques : il est proche d\'un son pur.','La forme de la bouche change les harmoniques : c\'est ce qui fait la voyelle.'],
+extraT:'Bonus si on a le temps',extra:['Le juste hertz : chanter 220 Hz au générateur, FizziQ juge à 5 Hz près.','Pourquoi ma voix enregistrée sonne bizarre : on s\'entend aussi par les os du crâne.'],
+mat:[['Téléphone avec FizziQ','Spectre sonore et Fréquence fondamentale'],['Un micro-casque','en option, pour des mesures plus nettes'],['Ballons de baudruche'],['Cartes et feutres','pour dessiner les empreintes'],['Tableau des scores'],['Ordinateur + enceinte','pour le bonus à 220 Hz']],
+rule:'À tester avant : chanter un « i » puis un « o » devant le Spectre sonore, et vérifier que la différence de pics se voit.',
+links:[['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ']]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
