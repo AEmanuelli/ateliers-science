@@ -133,7 +133,7 @@ mat:[['iPhone et vieux PC portable'],['Tournevis pentalobe, tri-point Y000, cruc
 rule:'Ne jamais percer ni forcer la batterie ; gonflée, on n\'ouvre pas. Compter les outils au début et à la fin.',
 links:[['https://www.ifixit.com/Guide/iPhone+SE+2020+Battery+Replacement/133814','iFixit : ouvrir l\'iPhone SE 2020'],['https://phyphox.org','phyphox, l\'appli des capteurs']]},
 
-{id:'son',c:'#ffd23f',c2:'#c99a00',tc:INK,st:'Fait',title:'L\'atelier son',meta:'1 h',
+{id:'son',c:'#ffd23f',c2:'#8a6a00',tc:INK,st:'Fait',title:'L\'atelier son',meta:'1 h',
 pari:'Un son, c\'est quoi ? On parie avant chaque expérience, puis on mesure.',
 steps:[
 {t:'0:00',d:10,h:'Devine le son',p:'5 sons à reconnaître.'},
@@ -181,7 +181,7 @@ ret:['Sous l\'eau, le son porte loin : les dauphins communiquent surtout par son
 mat:[['Ordinateur, vidéoprojecteur, enceinte'],['Enregistrements et spectrogrammes']],
 rule:'Fiche reconstituée à partir du thème de l\'exposé.'},
 
-{id:'experiences',c:'#ff9f43',c2:'#c96a10',tc:INK,st:'Fait',title:'Petites expériences',meta:'1 h',
+{id:'experiences',c:'#ff9f43',c2:'#a85508',tc:INK,st:'Fait',title:'Petites expériences',meta:'1 h',
 pari:'Une matière bizarre, des bateaux à construire, des objets qu\'on déplace sans les toucher.',
 steps:[
 {t:'0:00',d:3,h:'Accueil',p:'Une phrase, et c\'est parti.'},
@@ -247,6 +247,58 @@ rule:'À tester avant : un « i » et un « o » se distinguent au Spectre sonor
 links:[['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ'],['https://www.szynalski.com/tone-generator/','Générateur de son']]}
 ];
 
+const FIL={
+ponts:[
+['Le défi','Comment faire tenir un pont en guimauves ?','On construit, puis on le charge de pièces.','Pour comprendre pourquoi il tient, on regarde ce qui le pousse'],
+['Le poids','Que fait la charge au pont ?','Elle le tire vers le bas : P = m × g.','Mais alors, pourquoi ne tombe-t-il pas tout de suite ?'],
+['L\'équilibre','Pourquoi le pont tient-il ?','Les appuis repoussent autant que le poids tire.','Pourtant il plie : que se passe-t-il à l\'intérieur ?'],
+['Compression et traction','Que subit un pont qui plie ?','Le dessus est écrasé, le dessous est étiré.','Alors, quelle forme résiste le mieux ?'],
+['Le triangle','Quelle forme ne se déforme pas ?','Le triangle : un carré, lui, devient un losange.','Et aux appuis, comment éviter que ça s\'enfonce ?'],
+['Les appuis','Comment répartir la force ?','Des appuis larges : pression = force ÷ surface.','Malgré tout, le pont finit par casser : où ?'],
+['La rupture','Où casse un pont ?','À son point faible : ici, les jonctions.','Donc on renforce ce point, et on reteste'],
+['Le deuxième pont','Peut-on faire mieux ?','Oui : changer une seule chose, puis retester.']],
+iphone:[
+['À quoi servaient ces deux objets ?','Des hypothèses, et un pari sur les vis.','Pour le savoir, on ouvre d\'abord le plus simple','Pour le savoir, il faut regarder dedans. On commence par le plus facile à ouvrir : le PC.'],
+['Quels sont les organes d\'un ordinateur ?','Batterie, processeur, mémoire, ventilateur, antennes.','Et le petit objet, a-t-il les mêmes organes ?','On connaît maintenant les organes d\'un ordinateur. Le petit objet a-t-il les mêmes ?'],
+['Comment ouvrir un objet fait pour rester fermé ?','Vis spéciales, chaleur, ventouse, et d\'abord débrancher la batterie.','Une fois ouvert, on l\'explore','Il est ouvert : on peut explorer ses pièces une à une.'],
+['Quelles pièces trouve-t-on dans chacun ?','Chaque pièce, scotchée avec son nom et son organe.','Alors, on compare les deux cartons','Les deux cartons sont remplis. Il reste à les comparer.'],
+['Ont-ils les mêmes organes ?','Presque tous : batterie, mémoire, écran… mais pas le ventilateur.','Donc on peut trancher','Ils partagent presque tous leurs organes. On peut trancher.'],
+['Alors, sont-ils de la même famille ?','Oui : un iPhone est un ordinateur en miniature.']],
+son:[
+['Qu\'est-ce qu\'un son ?','On sait reconnaître des sons, pas dire ce qu\'ils sont.','Pour le savoir, on regarde ce qui se passe quand on en fait un','On reconnaît des sons sans savoir ce qu\'ils sont. On cherche ce qui se passe quand on en fait un.'],
+['Que se passe-t-il quand on fait un son ?','Quelque chose vibre.','Mais un son peut être grave ou aigu : pourquoi ?','Un son est une vibration. Mais alors, qu\'est-ce qui le rend grave ou aigu ?'],
+['Qu\'est-ce qui rend un son grave ou aigu ?','La fréquence : le nombre de vibrations par seconde.','Alors, jusqu\'où l\'oreille suit-elle ?','On mesure les fréquences en hertz. Jusqu\'où notre oreille peut-elle suivre ?'],
+['Jusqu\'où notre oreille entend-elle ?','De 20 à 20 000 Hz environ, moins avec l\'âge.','Et le volume, a-t-il une limite ?','L\'oreille a une limite en fréquence. Et en volume ?'],
+['À partir de quand un son devient-il dangereux ?','Dès 80 dB, l\'oreille peut s\'abîmer.']],
+bouteilles:[
+['Peut-on voir une mélodie ?','Oui : la courbe des fréquences dessine la partition.','Pour jouer ces notes, il faut un instrument','Une mélodie est une suite de fréquences. Pour en jouer une, il faut un instrument : les bouteilles.'],
+['Comment une bouteille fait-elle une note ?','C\'est l\'air qui vibre : moins d\'air, plus aigu.','Donc on peut régler chaque bouteille','On sait faire monter ou descendre la note. On peut donc régler chaque bouteille.'],
+['Comment régler une bouteille sur une note précise ?','À l\'oreille avec les battements, puis avec FizziQ.','L\'orchestre est accordé : on joue','L\'orchestre est accordé : on peut jouer.'],
+['Peut-on jouer un air que tout le monde reconnaît ?','Oui, même sans être musicien.','Mais pourquoi reconnaît-on un air ?','Tout le monde a reconnu les airs. Mais qu\'est-ce qui permet de reconnaître un air ?'],
+['Qu\'est-ce qui fait qu\'on reconnaît un air ?','Les rapports entre les notes et le rythme, pas les notes elles-mêmes.','Donc on peut résumer','On a tout ce qu\'il faut pour résumer.'],
+['Qu\'a-t-on découvert ?','Les 4 découvertes, au tableau.']],
+coeur:[
+['Comment savoir si un cœur bat bien ?','On le surveille : stéthoscope, pouls, ECG.','Et avec un simple téléphone ?','Les médecins ont leurs outils. Un téléphone peut-il faire pareil ?'],
+['Un téléphone peut-il sentir le cœur ?','Oui : sur la poitrine, l\'accéléromètre voit chaque battement.','Alors, on peut compter','On voit les battements. On peut donc les compter.'],
+['Combien de fois mon cœur bat-il par minute ?','On compte sur quelques secondes, puis on calcule.','Mais ce rythme change-t-il quand on bouge ?','On connaît le rythme au repos. Change-t-il quand on bouge ?'],
+['Que fait le cœur pendant un effort ?','Il accélère.','Donc on compare les trois mesures','Le cœur accélère. On compare les trois mesures pour comprendre pourquoi.'],
+['Pourquoi accélère-t-il, puis ralentit-il ?','Pendant l\'effort, les muscles ont besoin de plus de sang.']],
+dauphins:[
+['Sous l\'eau','Comment communiquer quand on ne se voit presque pas ?','Avec des sons, qui portent loin sous l\'eau.','Mais quels sons ?'],
+['Les sons','Quels sons font les dauphins ?','Sifflements, clics, sons pulsés.','Alors, à quoi sert chacun ?'],
+['Les sifflements','À quoi servent les sifflements ?','Le sifflement signature, comme un prénom.','Et les clics ?'],
+['Les clics','À quoi servent les clics ?','L\'écholocation : voir avec le son, souvent en ultrasons.','Mais si on ne les entend pas, comment les étudier ?'],
+['Les outils','Comment écouter les dauphins ?','Avec un hydrophone, et en regardant les sons sur un spectrogramme.','Et comment être sûr de ce qu\'on entend ?'],
+['Le doute','Comment être sûr qu\'un son vient d\'un dauphin ?','On vérifie d\'où vient chaque son avant de conclure.']],
+experiences:[
+['Qu\'allons-nous essayer aujourd\'hui ?','Une matière bizarre, des bateaux, des objets qu\'on bouge sans toucher.','On commence par la plus bizarre','On commence par la matière la plus bizarre.'],
+['Une matière peut-elle être liquide et solide à la fois ?','Oui : l\'oobleck coule doucement mais résiste si on force vite.','L\'eau peut aussi porter des objets : jusqu\'où ?','L\'eau change de comportement selon comment on la touche. Et pour porter un objet, jusqu\'où peut-elle aller ?'],
+['Comment un bateau en aluminium porte-t-il des pièces ?','L\'eau le pousse vers le haut, et sa forme compte.','Et la surface de l\'eau, a-t-elle une force ?','L\'eau pousse les objets vers le haut. Mais sa surface aussi cache des forces.'],
+['La surface de l\'eau a-t-elle une force ?','Oui : le savon la change, et le poivre s\'enfuit.','D\'autres forces agissent sans contact','Le poivre bouge sans qu\'on le touche. D\'autres forces agissent aussi à distance.'],
+['Peut-on déplacer un objet sans le toucher ?','Oui : un ballon frotté attire par l\'électricité statique.','Alors, que retenir ?','On a vu quatre façons dont la matière nous surprend. Que retenir ?'],
+['Quelle expérience refaire, et que changer ?','Chacun choisit, et propose une amélioration.']]
+};
+AT.forEach(a=>{const f=FIL[a.id];if(!f)return;if(a.steps)a.steps.forEach((s,i)=>{if(f[i])[s.q,s.a,s.cw,s.c]=f[i]});else a.fil=f.map(x=>({h:x[0],q:x[1],a:x[2],cw:x[3]}))});
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 let saved={};try{saved=JSON.parse(localStorage.getItem('ateliers-mat')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('ateliers-mat',JSON.stringify(saved))}catch(e){}};
@@ -265,7 +317,7 @@ const full=a=>`
   </div>
   <div class="cols">
    <div>
-    ${a.steps&&a.steps[0].q?`<div class="fil"><h3>Le fil rouge</h3><ol>${a.steps.map((s,i)=>`<li><div class="fn"><span class="ft">${s.t} · ${esc(s.h)}</span><b>${esc(s.q)}</b><span>${esc(s.a)}</span></div>${s.cw?`<div class="fc">${esc(s.cw)}</div>`:''}</li>`).join('')}</ol></div>`:''}
+    ${(F=>F?`<div class="fil"><h3>Le fil rouge</h3><ol>${F.map((s,i)=>`<li><div class="fn"><span class="ft">${s.t?s.t+' · ':''}${esc(s.h)}</span><b>${esc(s.q)}</b><span>${esc(s.a)}</span></div>${s.cw?`<div class="fc">${esc(s.cw)}</div>`:''}</li>`).join('')}</ol></div>`:'')(a.fil||(a.steps&&a.steps[0].q?a.steps:null))}
     ${a.sci?`<div class="box sci"><h3>La science derrière l'atelier</h3><ul>${a.sci.map(z=>`<li>${z}</li>`).join('')}</ul></div>`:''}
     ${a.steps?`<h3>Déroulé</h3>
     <div class="bar" aria-hidden="true">${a.steps.map(s=>`<i style="flex:${s.d}"></i>`).join('')}</div>
