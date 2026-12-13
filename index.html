@@ -78,6 +78,8 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .box{background:var(--card);border-radius:14px;padding:16px 18px}
 .box ul{margin:6px 0 0;padding-left:20px}.box li{margin:4px 0}
 .box .lk{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:4px}.lk a{display:block;padding:8px 0;font-weight:700}
+.obs{margin-top:8px;font-size:15px}.obs summary,.more summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.obs summary{color:var(--c2)}.obs ul,.more ul{margin:4px 0 0;padding-left:20px}.obs li,.more li{margin:4px 0}
+.more{margin-top:14px;border:2px solid var(--line);border-radius:14px;padding:4px 18px 10px}.more summary{font-family:Unbounded,Inter,sans-serif;font-size:17px}
 .note{font-size:14px;color:var(--soft);margin:8px 0 0}
 :focus-visible{outline:3px solid var(--a2);outline-offset:2px}
 </style>
@@ -194,17 +196,45 @@ rule:'Vérifier avec l\'équipe : ballons en latex, petites pièces, gants.'},
 {id:'voix',c:'#ff5a36',c2:'#ff5a36',tc:W,st:'Prochain',title:'Les empreintes de la voix',meta:'1 h · d\'après le défi « Son pur ou complexe » de La main à la pâte',
 pari:'Un chanteur se plaint : ses « i » sonnent moins riches que ses « o », même chantés aussi fort. Ensemble, trouver pourquoi, puis réussir à enrichir son « i ».',
 steps:[
-{t:'0:00',d:5,h:'Le défi du chanteur',p:'Lire le défi. Pari : pourquoi le « i » serait-il plus pauvre ? Toutes les idées restent au tableau.'},
-{t:'0:05',d:10,h:'La voix, un instrument',p:'Main sur la gorge, puis chuchoter. Col d\'un ballon étiré : il couine, plus aigu quand on tire. FizziQ en Fréquence fondamentale : chacun fredonne « mmm » et lit sa note.',s:'« Les cordes vocales vibrent comme le col du ballon. »'},
-{t:'0:15',d:15,h:'L\'empreinte des voyelles',p:'FizziQ, Spectre sonore. Tenir un « i » pendant l\'enregistrement, puis « o », « a », « ou », « é », en nommant chaque mesure. Compter les pics : le premier est la note, les autres sont des harmoniques. On dessine ensemble l\'empreinte de chaque voyelle.',x:'Le spectre est une photo prise au REC : tenir la voyelle sans s\'arrêter.'},
-{t:'0:30',d:15,h:'Jeu : la voyelle mystère',p:'L\'animateur affiche les spectres enregistrés, sans leur nom. Le groupe enquête ensemble pour retrouver chaque voyelle.',s:'« Même note, même volume, et pourtant une empreinte différente : c\'est le timbre. »'},
-{t:'0:45',d:10,h:'Défi final : enrichir le « i »',p:'Chacun essaie de faire apparaître plus de pics sur son « i » que sur son premier essai : plus grave, plus aigu, bouche plus ouverte. Le groupe partage les astuces qui marchent.',x:'Personne n\'est obligé de chanter : on peut être détective ou maître des mesures.'},
-{t:'0:55',d:5,h:'Le verdict',p:'On revient aux idées du début : lesquelles tiennent toujours ?',s:'« La forme de la bouche décide quelles harmoniques ressortent, comme l\'air dans les bouteilles. »'}],
-ret:['Volume = amplitude, hauteur = fréquence de la note, timbre = harmoniques.','Les harmoniques sont des multiples entiers de la note : 2 fois, 3 fois…','Le « i » chanté a peu d\'harmoniques : il est proche d\'un son pur.','La forme de la bouche change les harmoniques : c\'est ce qui fait la voyelle.'],
-extraT:'Bonus si on a le temps',extra:['Le juste hertz : chanter 220 Hz au générateur, FizziQ dit si on est à moins de 5 Hz.','Pourquoi ma voix enregistrée sonne bizarre : on s\'entend aussi par les os du crâne.'],
-mat:[['Téléphone avec FizziQ','Spectre sonore et Fréquence fondamentale'],['Un micro-casque','en option, pour des mesures plus nettes'],['Ballons de baudruche'],['Cartes et feutres','pour dessiner les empreintes'],['Ordinateur + enceinte','pour le bonus à 220 Hz']],
-rule:'À tester avant : chanter un « i » puis un « o » devant le Spectre sonore, et vérifier que la différence de pics se voit.',
-links:[['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ']]}
+{t:'0:00',d:5,h:'Le défi du chanteur',p:'Lire le défi. Pari : pourquoi le « i » serait-il plus pauvre ? Toutes les idées restent au tableau. Poser la règle : on commente l\'écran, jamais la voix des autres.',x:'Idées attendues : le « i » est plus aigu, la bouche plus fermée, il est moins fort.',o:['Personne ne propose : donner 3 hypothèses, vote à main levée.','Personne ne veut parler : chacun écrit son idée sur un papier.']},
+{t:'0:05',d:10,h:'La voix, un instrument',p:'Main sur la gorge en disant « aaa », puis chuchoter. Col d\'un ballon étiré : il couine, plus aigu quand on tire. FizziQ en Fréquence fondamentale : chacun fredonne « mmm » et lit sa note.',s:'« Les cordes vocales vibrent comme le col du ballon. Chuchoter, c\'est ne pas les faire vibrer. »',o:['Le ballon ne couine pas : étirer plus, laisser filer l\'air doucement.','Le ballon éclate : prévenir avant, ne pas trop gonfler, un ballon par personne.','La courbe saute : fredonner plutôt que parler, plus près du micro.','Note deux fois trop haute ou trop basse : erreur d\'octave possible, refaire en fredonnant plus fort.','Voix qui mue ou déraille : c\'est normal à cet âge, ne pas insister.']},
+{t:'0:15',d:15,h:'L\'empreinte des voyelles',p:'FizziQ, Spectre sonore. Un chanteur tient « i » pendant le REC, puis « o », « a », « ou », « é », même note, même volume. On nomme chaque mesure. Premier pic = la note, les autres = les harmoniques : on les compte, on vérifie qu\'ils valent 2, 3, 4 fois la note, et on dessine chaque empreinte au tableau.',s:'« Même note, même volume, empreinte différente : c\'est le timbre. »',o:['Personne ne chante seul : l\'animateur d\'abord, ou tous ensemble, ou les spectres de secours.','Le chanteur s\'arrête pendant le REC : photo ratée, recommencer en tenant plus longtemps.','Deux voix en même temps : un seul chanteur devant le micro.','Note ou volume qui changent : donner la note au générateur.','Trop de pics partout : bruit de fond, se rapprocher, fermer la porte.','Le « i » a autant de pics que le « o » : changer de hauteur, comparer avec un autre chanteur. C\'est un vrai résultat à discuter.','Calcul trop dur : vérifier seulement « environ 2 fois ».']},
+{t:'0:30',d:15,h:'Jeu : la voyelle mystère',p:'Afficher les captures numérotées, sans nom. Le groupe enquête ensemble pour retrouver chaque voyelle. Indices : combien de pics ? jusqu\'où montent-ils ? lesquels sont les plus hauts ?',x:'Variante : un volontaire chante une voyelle en secret, les autres se bouchent les oreilles, puis tout le monde enquête sur l\'écran.',o:['« a » et « o » trop semblables : commencer par « i » et « o ».','Réponses au hasard : demander un indice de l\'écran pour justifier.','Une seule personne répond : faire tourner la parole.']},
+{t:'0:45',d:10,h:'Enrichir le « i »',p:'Chacun mesure un premier « i », puis cherche à faire apparaître plus de pics : plus grave, plus aigu, bouche plus ouverte, lèvres arrondies ou souriantes. On partage ce qui marche.',s:'« La forme de la bouche décide quelles harmoniques ressortent, comme l\'air dans les bouteilles. »',o:['Gêne de chanter seul : en binôme, ou avec l\'animateur.','Voix fatiguée : ne pas forcer, boire de l\'eau.','Rien ne change : une note plus grave fait apparaître plus de pics. L\'essai compte plus que le résultat.','Quelqu\'un veut gagner : chacun compare avec son propre premier essai.']},
+{t:'0:55',d:5,h:'Conclusion',p:'Retour aux hypothèses du début : lesquelles tiennent ? Question ouverte : pourquoi une guitare et un piano ne sonnent-ils pas pareil sur la même note ?'}],
+ret:['Volume = amplitude, hauteur = fréquence de la note, timbre = harmoniques.','Les harmoniques valent 2, 3, 4 fois la note.','Le « i » chanté a peu d\'harmoniques fortes : il est proche d\'un son pur.','La forme de la bouche change les harmoniques : c\'est ce qui fait la voyelle.'],
+extraT:'Bonus si on a le temps',extra:['Le juste hertz : chanter 220 Hz au générateur ; une voix grave peut chanter 110 Hz, une octave en dessous.','Pur ou complexe : dans la bibliothèque de sons de FizziQ, le diapason (un pic) contre le hautbois (beaucoup de pics).','Ma voix enregistrée sonne bizarre : on s\'entend aussi par les os du crâne.','Les consonnes : un « chhh » n\'a pas de pics nets, ce n\'est pas un son périodique.'],
+more:[
+{h:'Préparer et réviser',l:[
+'<b>Deux jours avant · 30 min · Comprendre.</b> Lire le PDF du défi. Se dire les trois notions à voix haute : volume = amplitude, note = premier pic, timbre = harmoniques. Calculer les harmoniques de 220 Hz : 440, 660, 880, 1 100 Hz. Faire l\'auto-test.',
+'<b>La veille · 45 min · Manipuler.</b> Spectre sonore : chanter les 5 voyelles à deux hauteurs, garder celle où « i » et « o » se distinguent le mieux. Enregistrer et nommer des spectres de secours, faire des captures numérotées sans nom. Tester la Fréquence fondamentale (« mmm », sirène, chuchotement), le ballon, deux astuces pour enrichir son « i », le diapason contre le hautbois.',
+'<b>La veille au soir · 15 min · Répéter.</b> Dire à voix haute les phrases clés, dans l\'ordre. Choisir sa parade pour les trois obstacles les plus probables : personne ne chante, « i » ressemble à « o », salle bruyante. Préparer le sac.',
+'<b>Le matin même · 10 min · Vérifier.</b> Un « i » et un « o » devant le Spectre sonore. Téléphone chargé, micro autorisé, captures sur l\'ordinateur.']},
+{h:'Bien connaître l\'outil',l:[
+'Le Spectre sonore est dans FizziQ, Mesures, Microphone.',
+'Il prend une photo du son au moment du REC : il faut tenir la voyelle.',
+'Il affiche de 50 à 5 500 Hz. Une note grave y montre plus d\'harmoniques.',
+'Un micro-casque donne des mesures plus nettes.']},
+{h:'Obstacles tout au long de l\'atelier',l:[
+'<b>Moqueries sur une voix</b> : rappeler la règle, on commente l\'écran.',
+'<b>Rires, gêne</b> : normal au début, relancer par une manip courte.',
+'<b>Un seul téléphone</b> : un « maître des mesures » le tient, il passe de main en main.',
+'<b>Micro refusé, appli bloquée</b> : autoriser le micro dans les réglages, sinon les spectres de secours.',
+'<b>Décrochage</b> : une consigne à la fois, alterner manip courte et question.',
+'<b>En retard</b> : raccourcir la voyelle mystère, sauter les bonus, garder l\'empreinte des voyelles.',
+'<b>En avance</b> : les bonus.']},
+{h:'Auto-test de l\'animateur',l:[
+'<b>Une harmonique ?</b> Un son à 2, 3, 4 fois la fréquence de la note, qui sonne en même temps qu\'elle.',
+'<b>Que montre le spectre ?</b> Chaque pic est une fréquence présente ; sa hauteur dit sa force.',
+'<b>Deux voyelles, même note, sons différents ?</b> La forme de la bouche renforce des harmoniques différentes.',
+'<b>Pourquoi le « i » paraît pauvre ?</b> Peu d\'harmoniques fortes : il est proche d\'un son pur.',
+'<b>Son pur ou complexe ?</b> Pur : un seul pic, comme le diapason. Complexe : plusieurs, comme la voix.',
+'<b>Pourquoi chuchoter efface la note ?</b> Les cordes vocales ne vibrent plus : il reste un souffle.',
+'<b>Plus de pics sur une note grave ?</b> Les harmoniques sont plus serrées : plus d\'entre elles tiennent sous 5 500 Hz.',
+'<b>Une octave ?</b> La même note, à une fréquence deux fois plus grande.']}],
+mat:[['Téléphone avec FizziQ, chargé','Spectre sonore et Fréquence fondamentale'],['Un micro-casque','en option'],['Ballons de baudruche','un par personne'],['Captures numérotées des spectres de secours'],['Papier, feutres, tableau'],['Ordinateur + enceinte','pour le générateur'],['Bouteille d\'eau','pour les voix']],
+rule:'À tester avant : chanter un « i » puis un « o » devant le Spectre sonore, et vérifier que la différence de pics se voit. Vérifier avec l\'équipe que les ballons en latex sont autorisés.',
+links:[['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ'],['https://www.szynalski.com/tone-generator/','Générateur de son']]}
 ];
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -227,9 +257,10 @@ const full=a=>`
    <div>
     ${a.steps?`<h3>Déroulé</h3>
     <div class="bar" aria-hidden="true">${a.steps.map(s=>`<i style="flex:${s.d}"></i>`).join('')}</div>
-    <ol class="steps">${a.steps.map(s=>`<li><div class="t">${s.t}<small>${s.d} min</small></div><div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p>${s.s?`<p class="say">${esc(s.s)}</p>`:''}${s.x?`<p class="help">${esc(s.x)}</p>`:''}</div></li>`).join('')}</ol>`:''}
+    <ol class="steps">${a.steps.map(s=>`<li><div class="t">${s.t}<small>${s.d} min</small></div><div><h4>${esc(s.h)}</h4><p>${esc(s.p)}</p>${s.s?`<p class="say">${esc(s.s)}</p>`:''}${s.x?`<p class="help">${esc(s.x)}</p>`:''}${s.o?`<details class="obs"><summary>Si ça coince</summary><ul>${s.o.map(z=>`<li>${esc(z)}</li>`).join('')}</ul></details>`:''}</div></li>`).join('')}</ol>`:''}
     <div class="ret" ${a.steps?'':'style="margin-top:0"'}><h3>${esc(a.retT||'À retenir')}</h3><ol>${a.ret.map(r=>`<li>${esc(r)}</li>`).join('')}</ol></div>
     ${a.extra?`<div class="box" style="margin-top:18px"><h3>${esc(a.extraT)}</h3><ul>${a.extra.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+    ${a.more?a.more.map(m=>`<details class="more"><summary>${esc(m.h)}</summary><ul>${m.l.map(z=>`<li>${z}</li>`).join('')}</ul></details>`).join(''):''}
    </div>
    <div class="side">
     <div>
