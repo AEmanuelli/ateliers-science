@@ -100,6 +100,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
   <h2>Ressources</h2>
   <div class="grid">
     <a class="card" href="studio-voix-demo.html"><b>Studio voix</b><span>Spectrogramme du micro en direct (formants ou harmoniques), enregistrements à voir et écouter, démo de synthèse source-filtre. Marche sans Internet : enregistrer la page pour l'emporter. Rien n'est enregistré.</span></a>
+    <a class="card" href="https://www.chimera.audio"><b>CHIMERA</b><span>Un conduit vocal simulé dans le navigateur, avec vue en coupe : parole, chant, corps d'homme, de femme ou d'enfant. Outil externe, en anglais.</span></a>
     <a class="card" href="labo-voix.html"><b>Le labo des voyelles</b><span>Entendre et voir une même note passer d'un son pur aux cordes vocales, puis au filtre de la bouche.</span></a>
   </div>
 </div></section>
@@ -233,6 +234,12 @@ steps:[
 ret:['Une voix = une source (les cordes vocales) + un filtre (la bouche).','La source donne la note et ses harmoniques, à 2, 3, 4 fois sa fréquence.','Le filtre dessine une enveloppe sur les harmoniques : c\'est la voyelle, le timbre.','La note et la voyelle sont indépendantes : on peut changer l\'une sans l\'autre.'],
 extraT:'Bonus si on a le temps',extra:['Le juste hertz : chanter 220 Hz au générateur ; une voix grave peut chanter 110 Hz, une octave en dessous.','Autre source, autre filtre : dans la bibliothèque de sons de FizziQ, le diapason (un pic) contre le hautbois (beaucoup de pics).','Ma voix enregistrée sonne bizarre : on s\'entend aussi par les os du crâne.','Les consonnes : un « chhh » n\'a pas de pics nets, ce n\'est pas un son périodique.','Les logiciels de reconnaissance vocale reconnaissent les voyelles à leur enveloppe.'],
 more:[
+{h:'Prolongement : le corps de la voix, avec CHIMERA',l:[
+'<b>Ce que c\'est.</b> Un synthétiseur de voix qui simule un vrai conduit vocal, dans le navigateur, avec une vue en coupe animée. Il parle, chante sur un clavier, et propose des corps d\'homme, de femme et d\'enfant.',
+'<b>Pendant l\'atelier (option, 2 min, à l\'étape du filtre)</b> : faire dire « i » puis « o » à CHIMERA et montrer la vue en coupe : la langue et les lèvres changent la forme du tube. Seulement si l\'outil a été testé avant.',
+'<b>Atelier suivant, question</b> : pourquoi une voix d\'enfant, de femme et d\'homme ne sonnent-elles pas pareil, même sur la même note et la même voyelle ?',
+'<b>Manip</b> : même voyelle, même note, trois corps. Prédire si les bandes du Studio voix vont monter ou descendre, puis vérifier (micro près de l\'enceinte). Un tube plus long résonne plus grave : les formants descendent.',
+'<b>Pour aller plus loin</b> : les consonnes (souffle, explosions), le beatbox, les voix d\'animaux : d\'autres sources et d\'autres tubes.']},
 {h:'Préparer et réviser',l:[
 '<b>Deux jours avant · 30 min · Comprendre.</b> Lire le PDF du défi. Savoir dire en une phrase : la source, les harmoniques, le filtre. Calculer les harmoniques de 220 Hz : 440, 660, 880, 1 100 Hz. Faire l\'auto-test.',
 '<b>La veille · 45 min · Manipuler.</b> Spectre sonore : chanter les 5 voyelles, garder la note où « i » et « o » se distinguent le mieux. Chanter un « o » sur deux notes et tracer l\'enveloppe. Enregistrer et nommer des spectres de secours, faire des captures numérotées sans nom. Tester le ballon et la Fréquence fondamentale.',
@@ -263,7 +270,7 @@ more:[
 '<b>Une octave ?</b> La même note, à une fréquence deux fois plus grande.']}],
 mat:[['Téléphone avec FizziQ, chargé','Spectre sonore et Fréquence fondamentale'],['Un micro-casque','en option'],['Ballons de baudruche','un par personne'],['Captures numérotées des spectres de secours'],['Feutres et tableau','pour tracer les enveloppes'],['Ordinateur + enceinte','pour le générateur'],['Bouteille d\'eau','pour les voix']],
 rule:'À tester avant : un « i » et un « o » se distinguent au Spectre sonore, et l\'enveloppe d\'un « o » se reconnaît sur deux notes. Vérifier avec l\'équipe que les ballons en latex sont autorisés.',
-links:[['studio-voix-demo.html','Studio voix : spectrogramme du micro, enregistrements et synthèse (marche hors ligne)'],['labo-voix.html','Le labo des voyelles : entendre et voir la source et le filtre'],['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ'],['https://www.szynalski.com/tone-generator/','Générateur de son']]}
+links:[['https://www.chimera.audio','CHIMERA : un conduit vocal simulé dans le navigateur (en anglais)'],['studio-voix-demo.html','Studio voix : spectrogramme du micro, enregistrements et synthèse (marche hors ligne)'],['labo-voix.html','Le labo des voyelles : entendre et voir la source et le filtre'],['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ'],['https://www.szynalski.com/tone-generator/','Générateur de son']]}
 ];
 
 const FIL={
