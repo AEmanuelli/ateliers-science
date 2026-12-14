@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le labo des voyelles</title>
+<meta name="claude:search" content="Labo interactif pour entendre et voir comment la voix fabrique une voyelle : un son pur, les cordes vocales seules avec leurs harmoniques, puis le filtre de la bouche pour i, é, a, o, ou. Un spectre en direct montre les harmoniques et l'enveloppe. Outil pédagogique façon synthétiseur de voyelles, pour un atelier de sciences au collège.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1626);--ink:light-dark(#10213a,#eef2f8);--soft:light-dark(#53627a,#a9b4c6);--line:light-dark(#dfe4ec,#26324a);--card:light-dark(#f4f6fa,#16203a);--c:#ff5a36;--c2:light-dark(#c7381b,#ff8a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--c);color:#fff;padding:22px 0 20px}
+header h1{font-size:clamp(30px,6vw,46px)}
+header p{margin:10px 0 0;max-width:60ch}
+header a{color:#fff;font-weight:600}
+</style>
+<header><div class="wrap">
+  <p style="margin:0 0 8px;font-size:14px"><a href="index.html#atelier-voix">← Atelier « Les empreintes de la voix »</a></p>
+  <h1>Le labo des voyelles</h1>
+  <p>Une même note, plusieurs sons. Écoute d'abord la source, les cordes vocales, puis ajoute le filtre de la bouche.</p>
+</div></header>
+
+<style>
+.stage{padding:18px 0 8px}
+.scope{background:var(--card);border-radius:16px;padding:10px}
+canvas{display:block;width:100%;height:clamp(220px,42vw,340px)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);padding:6px 6px 0}
+.legend span::before{content:'';display:inline-block;width:18px;height:4px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.legend span.env::before{background:none;border-top:3px dashed var(--ink)}
+.expl{margin:14px 0 0;font-size:17px;min-height:3.2em}
+.expl b{color:var(--c2)}
+</style>
+<section class="stage"><div class="wrap">
+  <div class="scope"><canvas id="cv" aria-label="Spectre du son : les harmoniques en barres, l'enveloppe du filtre en pointillés"></canvas>
+  <div class="legend"><span>harmoniques (la hauteur dit leur force)</span><span class="env">enveloppe : la ligne qui passe par le sommet des pics, dessinée par la bouche</span></div></div>
+  <p class="expl" id="expl"></p>
+</div></section>
+
+<style>
+.ctl{padding:6px 0 24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 18px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.play{background:var(--c);border-color:var(--c);color:#fff;min-width:150px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.lab{font-size:14px;color:var(--soft);font-weight:700;margin:16px 0 0}
+.note{display:flex;align-items:center;gap:12px}
+.note input{flex:1;accent-color:var(--c);height:44px}
+.note output{font-weight:700;min-width:8ch;text-align:right}
+.tip{font-size:14px;color:var(--soft)}
+</style>
+<section class="ctl"><div class="wrap">
+  <div class="row"><button class="play" id="play" type="button">▶ Écouter</button></div>
+  <p class="lab">1. La source</p>
+  <div class="row" id="srcBtns"></div>
+  <p class="lab">2. Le filtre de la bouche</p>
+  <div class="row" id="vowBtns"></div>
+  <div class="row"><button type="button" id="glide">Glisser de « i » à « o »</button></div>
+  <p class="lab">3. La note</p>
+  <div class="note"><input type="range" id="f0" min="100" max="330" step="1" value="220" aria-label="Fréquence de la note"><output id="f0o">220 Hz</output></div>
+  <p class="tip">Change la note pendant un « o » : les barres se déplacent, l'enveloppe reste. Sur iPhone, enlève le mode silencieux pour entendre. Voyelles de synthèse, approximatives : en vrai, on les reconnaît mieux.</p>
+</div></section>
+
+<style>
+.qs{background:var(--card);padding:22px 0 30px}
+.qs h2{font-size:22px;margin-bottom:10px}
+.qs ol{margin:0;padding-left:22px}.qs li{margin:6px 0}
+</style>
+<section class="qs"><div class="wrap">
+  <h2>Questions à poser avec le labo</h2>
+  <ol>
+    <li>Son pur, cordes vocales seules, « o » : lequel trouvez-vous le plus agréable ? Pourquoi ?</li>
+    <li>Les cordes vocales seules, c'est déjà une voyelle ? Qu'est-ce qui manque ?</li>
+    <li>« i » et « o » sur la même note : qu'est-ce qui change sur l'écran ? Qu'est-ce qui ne change pas ?</li>
+    <li>Pendant le glissement de « i » à « o », que font les bosses de l'enveloppe ?</li>
+    <li>Si je change la note d'un « o », ça reste un « o » ? Que montre l'écran ?</li>
+  </ol>
+</div></section>
+
+<script>
+{
+const VOW={i:{n:'i',F:[280,2250,2900]},e:{n:'é',F:[400,2050,2700]},a:{n:'a',F:[700,1200,2600]},o:{n:'o',F:[450,800,2600]},u:{n:'ou',F:[300,750,2300]}};
+const BW=[80,110,150],G=[1,0.7,0.4],FMAX=4000;
+const EXPL={
+pure:'<b>Un son pur</b> : une seule fréquence, un seul pic, comme un diapason. Il sonne plat, sans caractère.',
+src:'<b>Les cordes vocales seules</b> : la note et toutes ses harmoniques, à 2, 3, 4… fois sa fréquence. Ça bourdonne, mais ce n\'est encore aucune voyelle.',
+i:'<b>Le filtre du « i »</b> : une bosse très basse, une très haute, presque rien entre les deux. Peu d\'harmoniques passent : le son paraît plus pauvre.',
+e:'<b>Le filtre du « é »</b> : une bosse basse, une assez haute. Entre le « i » et le « a ».',
+a:'<b>Le filtre du « a »</b> : deux bosses au milieu, bouche grande ouverte. Beaucoup d\'harmoniques passent.',
+o:'<b>Le filtre du « o »</b> : deux bosses basses et proches. Les harmoniques graves sont renforcées : le son paraît rond.',
+u:'<b>Le filtre du « ou »</b> : deux bosses très basses. Le son paraît sombre.',
+glide:'<b>De « i » à « o »</b> : la note ne bouge pas, ce sont les bosses de l\'enveloppe qui se déplacent. La bouche change de forme, le filtre aussi.'};
+let mode='o',f0=220,cur=VOW.o.F.slice(),ctx=null,osc=null,out=null,fl=[],gn=[],on=false,anim=null;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),cx=cv.getContext('2d');
+const probe=document.createElement('span');probe.hidden=true;document.body.appendChild(probe);
+const css=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+const resp=(f,F)=>F.reduce((s,fc,k)=>{const Q=fc/BW[k];return s+G[k]/Math.sqrt(1+Q*Q*(f/fc-fc/f)**2)},0);
+function draw(){
+  const w=cv.clientWidth,h=cv.clientHeight,d=devicePixelRatio||1;
+  if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+  cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+  const L=14,B=26,T=26,pw=w-L-8,ph=h-B-T,X=f=>L+f/FMAX*pw,Y=db=>T+ph*(Math.min(0,Math.max(-48,db))/-48);
+  const ink=css('--ink'),soft=css('--soft'),line=css('--line'),acc='#ff5a36';
+  cx.font='12px Inter,sans-serif';cx.fillStyle=soft;cx.strokeStyle=line;cx.lineWidth=1;
+  for(let f=0;f<=FMAX;f+=1000){const x=X(f);cx.beginPath();cx.moveTo(x,T);cx.lineTo(x,T+ph);cx.stroke();cx.textAlign=f?'center':'left';cx.fillText(f?f+' Hz':'0',x,h-8)}
+  
+  const vow=mode!=='pure'&&mode!=='src';
+  const norm=vow?Math.max(...Array.from({length:200},(_,i)=>resp(60+i*20,cur))):1;
+  for(let n=1;n*f0<FMAX;n++){
+    if(mode==='pure'&&n>1)break;
+    const f=n*f0;let a=mode==='pure'?1:1/n;if(vow)a*=resp(f,cur)/norm;
+    const db=20*Math.log10(a),x=X(f),y=Y(db);
+    cx.fillStyle=acc;cx.fillRect(x-2.5,y,5,T+ph-y);
+    if(n<=4&&(mode==='pure'||mode==='src')){cx.fillStyle=ink;cx.textAlign='center';cx.fillText(n===1?f+' Hz':n+'×',x,Math.max(T+12,y-6))}
+  }
+  if(vow){cx.setLineDash([6,5]);cx.strokeStyle=ink;cx.lineWidth=2.5;cx.beginPath();
+    for(let px=0;px<=pw;px+=2){const f=Math.max(30,px/pw*FMAX),db=20*Math.log10(Math.min(1,f0/f)*resp(f,cur)/norm),x=L+px,y=Y(db);px?cx.lineTo(x,y):cx.moveTo(x,y)}
+    cx.stroke();cx.setLineDash([])}
+}
+function setExpl(k){$('expl').innerHTML=EXPL[k]}
+function build(){
+  if(!ctx)return;
+  if(osc){try{osc.stop()}catch(e){}osc.disconnect()}
+  fl.forEach(x=>x.disconnect());gn.forEach(x=>x.disconnect());fl=[];gn=[];
+  osc=ctx.createOscillator();osc.type=mode==='pure'?'sine':'sawtooth';osc.frequency.value=f0;
+  if(mode==='pure'){const g=ctx.createGain();g.gain.value=0.5;osc.connect(g);g.connect(out);gn.push(g)}
+  else if(mode==='src'){const g=ctx.createGain();g.gain.value=0.22;osc.connect(g);g.connect(out);gn.push(g)}
+  else cur.forEach((fc,k)=>{const b=ctx.createBiquadFilter();b.type='bandpass';b.frequency.value=fc;b.Q.value=fc/BW[k];const g=ctx.createGain();g.gain.value=G[k]*1.6;osc.connect(b);b.connect(g);g.connect(out);fl.push(b);gn.push(g)});
+  osc.start();
+}
+function start(){
+  try{
+    if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();out=ctx.createGain();out.gain.value=0;out.connect(ctx.destination)}
+    if(ctx.state==='suspended')ctx.resume();
+    build();out.gain.setTargetAtTime(0.35,ctx.currentTime,0.03);on=true;$('play').textContent='■ Arrêter';
+  }catch(e){$('expl').textContent='Le son ne peut pas démarrer dans ce navigateur. Le spectre reste utilisable.'}
+}
+function stop(){if(ctx&&out)out.gain.setTargetAtTime(0,ctx.currentTime,0.03);on=false;$('play').textContent='▶ Écouter'}
+function pick(m){
+  if(anim){cancelAnimationFrame(anim);anim=null}
+  mode=m;if(VOW[m])cur=VOW[m].F.slice();
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+  setExpl(m);if(on)build();draw();
+}
+$('srcBtns').innerHTML='<button type="button" data-m="pure">Son pur</button><button type="button" data-m="src">Cordes vocales seules</button>';
+$('vowBtns').innerHTML=Object.entries(VOW).map(([k,v])=>`<button type="button" data-m="${k}">« ${v.n} »</button>`).join('');
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m)pick(m.dataset.m)});
+$('play').addEventListener('click',()=>on?stop():start());
+$('f0').addEventListener('input',e=>{f0=+e.target.value;$('f0o').textContent=f0+' Hz';if(osc&&ctx)osc.frequency.setTargetAtTime(f0,ctx.currentTime,0.02);draw()});
+$('glide').addEventListener('click',()=>{
+  pick('i');mode='glide';setExpl('glide');
+  document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed','false'));
+  if(on)build();
+  const A=VOW.i.F,Z=VOW.o.F,t0=performance.now(),D=2500;
+  const step=t=>{const p=Math.min(1,(t-t0)/D);cur=A.map((v,k)=>v+(Z[k]-v)*p);
+    if(ctx&&fl.length)fl.forEach((b,k)=>{b.frequency.setTargetAtTime(cur[k],ctx.currentTime,0.02);b.Q.setTargetAtTime(cur[k]/BW[k],ctx.currentTime,0.02)});
+    draw();if(p<1)anim=requestAnimationFrame(step);else{anim=null}};
+  anim=requestAnimationFrame(step);
+});
+const ro=new ResizeObserver(draw);ro.observe(cv);
+pick('o');
+}
+</script>
+</body>
+</html>
