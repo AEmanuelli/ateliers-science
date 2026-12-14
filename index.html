@@ -88,6 +88,23 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 <main id="ateliers"></main>
 
 <style>
+.res{padding:36px 0 40px;border-top:10px solid var(--ink)}
+.res h2{font-size:clamp(26px,5vw,38px);margin-bottom:16px}
+.res .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.res a.card{display:block;background:var(--card);border-radius:14px;padding:18px;text-decoration:none;border:2px solid transparent}
+.res a.card:hover,.res a.card:focus-visible{border-color:#ff5a36}
+.res a.card b{display:block;font-family:Unbounded,Inter,sans-serif;font-size:19px;margin-bottom:6px}
+.res a.card span{color:var(--soft)}
+</style>
+<section class="res" id="ressources"><div class="wrap">
+  <h2>Ressources</h2>
+  <div class="grid">
+    <a class="card" href="studio-voix-demo.html"><b>Studio voix</b><span>Spectrogramme du micro en direct (formants ou harmoniques), enregistrements à voir et écouter, démo de synthèse source-filtre. Marche sans Internet : enregistrer la page pour l'emporter. Rien n'est enregistré.</span></a>
+    <a class="card" href="labo-voix.html"><b>Le labo des voyelles</b><span>Entendre et voir une même note passer d'un son pur aux cordes vocales, puis au filtre de la bouche.</span></a>
+  </div>
+</div></section>
+
+<style>
 footer{background:var(--ink);color:#dbe2ee;padding:32px 0 40px;margin-top:10px}
 footer h3{color:#fff;font-size:20px;margin-bottom:12px}
 footer ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
@@ -98,6 +115,7 @@ footer p{font-size:14px;color:#a9b4c6;margin:18px 0 0}
   <div class="wrap">
     <h3>Liens utiles</h3>
     <ul>
+      <li><a href="studio-voix-demo.html">Studio voix : spectrogramme et synthèse (atelier voix)</a></li>
       <li><a href="labo-voix.html">Le labo des voyelles (atelier voix)</a></li>
       <li><a href="https://www.szynalski.com/tone-generator/">Générateur de son en ligne (szynalski.com)</a></li>
       <li><a href="https://fondation-lamap.org/preparez-votre-classe/themes-pedagogiques-second-degre/application-fizziq">La main à la pâte : tous les défis FizziQ</a></li>
