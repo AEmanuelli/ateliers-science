@@ -1,0 +1,4 @@
+A : « a »  (a_grave_synthese.wav ; mesurée « a », marge x12.0)
+B : « ou »  (ou_grave_synthese.wav ; mesurée « ou », marge x24.8)
+C : « a »  (a_aigu_synthese.wav ; mesurée « a », marge x11.3)
+D : « i »  (i_grave_synthese.wav ; mesurée « i », marge x14.1)
