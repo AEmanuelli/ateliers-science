@@ -50,6 +50,8 @@ a{color:inherit}html{scroll-padding-top:72px;scroll-behavior:smooth}
 .tag{display:inline-block;background:var(--c);color:var(--tc);font-weight:700;font-size:14px;padding:4px 12px;border-radius:20px;margin-bottom:12px}
 .at h2{font-size:clamp(30px,6vw,46px)}
 .pari{margin:0;background:var(--c);color:var(--tc);padding:18px 20px;border-radius:14px;font-size:17px}
+.diapo{display:inline-block;margin-top:12px;background:var(--c);color:var(--tc);font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none}
+.diapo:hover,.diapo:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pari span{display:block;font-weight:700;font-size:14px;opacity:.8;margin-bottom:4px}
 .cols{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);margin-top:30px}
 @media(min-width:900px){.cols{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
@@ -99,6 +101,7 @@ ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 <section class="res" id="ressources"><div class="wrap">
   <h2>Ressources</h2>
   <div class="grid">
+    <a class="card" href="diapo-voix.html"><b>Diaporama : Même note, deux voyelles</b><span>Les 17 diapos de l'atelier voix, avec les notes de l'animateur. Plein écran, export PDF, marche sans Internet.</span></a>
     <a class="card" href="studio-voix-demo.html"><b>Studio voix</b><span>Spectrogramme du micro en direct (formants ou harmoniques), enregistrements à voir et écouter, démo de synthèse source-filtre. Marche sans Internet : enregistrer la page pour l'emporter. Rien n'est enregistré.</span></a>
     <a class="card" href="https://www.chimera.audio"><b>CHIMERA</b><span>Un conduit vocal simulé dans le navigateur, avec vue en coupe : parole, chant, corps d'homme, de femme ou d'enfant. Outil externe, en anglais.</span></a>
     <a class="card" href="labo-voix.html"><b>Le labo des voyelles</b><span>Entendre et voir une même note passer d'un son pur aux cordes vocales, puis au filtre de la bouche.</span></a>
@@ -116,6 +119,7 @@ footer p{font-size:14px;color:#a9b4c6;margin:18px 0 0}
   <div class="wrap">
     <h3>Liens utiles</h3>
     <ul>
+      <li><a href="diapo-voix.html">Diaporama de l'atelier voix</a></li>
       <li><a href="studio-voix-demo.html">Studio voix : spectrogramme et synthèse (atelier voix)</a></li>
       <li><a href="labo-voix.html">Le labo des voyelles (atelier voix)</a></li>
       <li><a href="https://www.szynalski.com/tone-generator/">Générateur de son en ligne (szynalski.com)</a></li>
@@ -215,62 +219,20 @@ extraT:'En cas de retard',extra:['Supprimer le poivre, garder les bateaux et leu
 mat:[['Maïzena, 2 bols, cuillères, gants'],['Papier alu, 20 à 30 pièces, grand bac'],['Poivre, liquide vaisselle, cotons-tiges'],['Ballons, canette, laine, papier fin'],['Protection de table, sopalin, sacs']],
 rule:'Vérifier avec l\'équipe : ballons en latex, petites pièces, gants.'},
 
-{id:'voix',c:'#ff5a36',c2:'#c7381b',tc:W,st:'Prochain',title:'Les empreintes de la voix',meta:'1 h · d\'après le défi « Son pur ou complexe » de La main à la pâte',
-pari:'Énigme : un chanteur trouve ses « i » moins riches que ses « o », sur la même note et au même volume. Pourquoi ? Pour répondre, on démonte sa propre voix en deux pièces : une source et un filtre.',
-sci:[
-'<b>La source.</b> Les cordes vocales vibrent et donnent la note : la fréquence fondamentale.',
-'<b>Les harmoniques.</b> Cette vibration n\'est jamais seule : elle contient aussi 2, 3, 4… fois la fréquence de la note. Tout son périodique se décompose ainsi (Fourier).',
-'<b>Le filtre.</b> La bouche et la gorge sont des cavités d\'air qui renforcent certaines zones de fréquences, les formants. Elles dessinent une enveloppe sur les harmoniques : c\'est elle, la voyelle.',
-'<b>L\'énigme.</b> Pour un « i », le premier formant est très bas et le second très haut : entre les deux, presque rien n\'est renforcé. Le spectre paraît pauvre.',
-'<b>La démarche.</b> Des hypothèses avant de mesurer, une seule chose qui change à la fois, une réplication sur un autre chanteur, et les limites de l\'outil discutées.'],
-steps:[
-{t:'0:00',d:5,h:'L\'énigme du chanteur',q:'Pourquoi le « i » sonne-t-il plus pauvre que le « o » ?',a:'Les hypothèses du groupe, au tableau.',cw:'Pour comprendre un son, on remonte à sa source',c:'Pour comprendre un son, il faut d\'abord savoir d\'où il vient.',p:'Lire l\'énigme, puis l\'animateur chante un « i » et un « o » sur la même note : on entend la différence. Chacun propose une explication, toutes restent au tableau. Règle : on commente l\'écran, jamais la voix des autres.',x:'Idées fréquentes : le « i » est plus aigu, moins fort, la bouche est plus fermée.',o:['Personne ne propose : donner 3 hypothèses, vote à main levée.','Personne ne veut parler : chacun écrit son idée sur un papier.']},
-{t:'0:05',d:8,h:'Pièce 1 : la source',q:'D\'où vient le son de la voix ?',a:'Les cordes vocales vibrent : elles donnent la note.',cw:'Mais « i » et « o » peuvent avoir la même note',c:'Mais « i » et « o » peuvent avoir exactement la même note. La différence n\'est donc pas dans la note : elle est peut-être cachée à l\'intérieur.',p:'Main sur la gorge : « aaa », puis chuchoter. Col d\'un ballon étiré : il couine, plus aigu quand on tire. FizziQ en Fréquence fondamentale : chacun fredonne « mmm » et lit sa note.',k:'Les cordes vocales vibrent comme le col du ballon : c\'est la source, elle donne la note. Chuchoter, c\'est souffler sans les faire vibrer.',o:['Le ballon ne couine pas : étirer plus, laisser filer l\'air doucement.','Le ballon éclate : prévenir avant, ne pas trop gonfler, un ballon par personne.','La courbe saute : fredonner plutôt que parler, plus près du micro.','Note deux fois trop haute ou trop basse : erreur d\'octave possible, refaire en fredonnant plus fort.','Voix qui mue ou déraille : c\'est normal à cet âge, ne pas insister.']},
-{t:'0:13',d:12,h:'Une note n\'est jamais seule',q:'Que contient une note ?',a:'La note et ses harmoniques, à 2, 3, 4 fois sa fréquence.',cw:'Alors, qu\'est-ce qui change entre « i » et « o » ?',c:'Une note contient toute une échelle d\'harmoniques. Alors, entre « i » et « o », qu\'est-ce qui change dans ces harmoniques ?',p:'FizziQ, Spectre sonore. Un volontaire tient un « o » pendant le REC. On compte les pics, on lit leurs fréquences, et on calcule ensemble : 2 fois, 3 fois, 4 fois la note ?',k:'Une note contient ses harmoniques, à des multiples entiers de sa fréquence.',s:'« Votre voix ne chante jamais une seule fréquence : elle en chante toute une échelle à la fois. »',o:['Personne ne chante seul : l\'animateur d\'abord, ou les spectres de secours.','Le chanteur s\'arrête pendant le REC : photo ratée, recommencer en tenant plus longtemps.','Trop de pics partout : bruit de fond, se rapprocher, fermer la porte.','Calcul trop dur : vérifier seulement « environ 2 fois, environ 3 fois ».']},
-{t:'0:25',d:12,h:'Pièce 2 : le filtre',q:'Même note, voyelles différentes : qu\'est-ce qui change ?',a:'La bouche renforce certaines harmoniques : l\'enveloppe, c\'est la voyelle.',cw:'Donc on doit pouvoir lire une voyelle sur l\'écran',c:'Si chaque voyelle a son enveloppe, on doit pouvoir la reconnaître sans l\'entendre, rien qu\'en regardant l\'écran. On vérifie.',p:'Même note, même volume : chanter « i », « o », « a », « ou », « é ». Pour chacun, tracer au feutre la ligne qui passe par le sommet des pics : l\'enveloppe. Puis la même voyelle sur deux notes : les pics se déplacent, l\'enveloppe reste.',k:'La bouche filtre les harmoniques. La forme de l\'enveloppe, c\'est la voyelle. La note et la voyelle sont indépendantes.',o:['Note ou volume qui changent entre voyelles : donner la note au générateur.','Note trop aiguë : les harmoniques sont trop espacées pour dessiner l\'enveloppe. Rester sur des notes graves ou moyennes.','Deux voix en même temps : un seul chanteur devant le micro.','Les enveloppes se ressemblent : comparer d\'abord « i » et « ou », les plus opposés.']},
-{t:'0:37',d:10,h:'Jeu : la voyelle mystère',q:'Peut-on lire une voyelle sans l\'entendre ?',a:'Oui : la forme de l\'enveloppe suffit.',cw:'Maintenant, on peut revenir à l\'énigme',c:'On sait maintenant lire une voyelle. On a tout ce qu\'il faut pour revenir à l\'énigme du chanteur.',p:'Afficher les captures numérotées, sans nom. Le groupe enquête ensemble en lisant l\'enveloppe : où sont les bosses ?',x:'Variante : un volontaire chante une voyelle en secret, les autres se bouchent les oreilles, puis tout le monde enquête sur l\'écran.',o:['Réponses au hasard : demander un indice de l\'écran pour justifier.','Une seule personne répond : faire tourner la parole.']},
-{t:'0:47',d:8,h:'L\'énigme résolue',q:'Alors, pourquoi le « i » ?',a:'Ses deux formants sont très écartés : peu d\'harmoniques sont renforcées.',cw:'Et plus largement',c:'Si la bouche est un filtre, la voix n\'est pas un cas à part : on peut se demander comment fonctionnent les instruments.',p:'Expliquer le « i » : une bosse très basse, une très haute, presque rien entre les deux. Chacun essaie ensuite d\'enrichir son propre « i » : note plus grave, bouche plus ouverte, lèvres arrondies. On partage ce qui marche.',s:'« Changer la forme de sa bouche, c\'est changer son filtre. »',o:['Gêne de chanter seul : en binôme, ou avec l\'animateur.','Voix fatiguée : ne pas forcer, boire de l\'eau.','Rien ne change : une note plus grave montre plus de pics. L\'essai compte plus que le résultat.','Quelqu\'un veut gagner : chacun compare avec son propre premier essai.']},
-{t:'0:55',d:5,h:'Conclusion',q:'Qu\'a-t-on appris, et jusqu\'où ça va ?',a:'Une voix = une source + un filtre. Les instruments aussi.',p:'Retour aux explications du début : lesquelles tiennent ? Au tableau : cordes vocales (source) → bouche (filtre) → voyelle. Question ouverte : pourquoi une guitare et un piano ne sonnent-ils pas pareil sur la même note ?'}],
-ret:['Une voix = une source (les cordes vocales) + un filtre (la bouche).','La source donne la note et ses harmoniques, à 2, 3, 4 fois sa fréquence.','Le filtre dessine une enveloppe sur les harmoniques : c\'est la voyelle, le timbre.','La note et la voyelle sont indépendantes : on peut changer l\'une sans l\'autre.'],
-extraT:'Bonus si on a le temps',extra:['Le juste hertz : chanter 220 Hz au générateur ; une voix grave peut chanter 110 Hz, une octave en dessous.','Autre source, autre filtre : dans la bibliothèque de sons de FizziQ, le diapason (un pic) contre le hautbois (beaucoup de pics).','Ma voix enregistrée sonne bizarre : on s\'entend aussi par les os du crâne.','Les consonnes : un « chhh » n\'a pas de pics nets, ce n\'est pas un son périodique.','Les logiciels de reconnaissance vocale reconnaissent les voyelles à leur enveloppe.'],
-more:[
-{h:'Prolongement : le corps de la voix, avec CHIMERA',l:[
-'<b>Ce que c\'est.</b> Un synthétiseur de voix qui simule un vrai conduit vocal, dans le navigateur, avec une vue en coupe animée. Il parle, chante sur un clavier, et propose des corps d\'homme, de femme et d\'enfant.',
-'<b>Pendant l\'atelier (option, 2 min, à l\'étape du filtre)</b> : faire dire « i » puis « o » à CHIMERA et montrer la vue en coupe : la langue et les lèvres changent la forme du tube. Seulement si l\'outil a été testé avant.',
-'<b>Atelier suivant, question</b> : pourquoi une voix d\'enfant, de femme et d\'homme ne sonnent-elles pas pareil, même sur la même note et la même voyelle ?',
-'<b>Manip</b> : même voyelle, même note, trois corps. Prédire si les bandes du Studio voix vont monter ou descendre, puis vérifier (micro près de l\'enceinte). Un tube plus long résonne plus grave : les formants descendent.',
-'<b>Pour aller plus loin</b> : les consonnes (souffle, explosions), le beatbox, les voix d\'animaux : d\'autres sources et d\'autres tubes.']},
-{h:'Préparer et réviser',l:[
-'<b>Deux jours avant · 30 min · Comprendre.</b> Lire le PDF du défi. Savoir dire en une phrase : la source, les harmoniques, le filtre. Calculer les harmoniques de 220 Hz : 440, 660, 880, 1 100 Hz. Faire l\'auto-test.',
-'<b>La veille · 45 min · Manipuler.</b> Spectre sonore : chanter les 5 voyelles, garder la note où « i » et « o » se distinguent le mieux. Chanter un « o » sur deux notes et tracer l\'enveloppe. Enregistrer et nommer des spectres de secours, faire des captures numérotées sans nom. Tester le ballon et la Fréquence fondamentale.',
-'<b>La veille au soir · 15 min · Répéter.</b> Dire à voix haute les découvertes de chaque étape. Choisir sa parade pour les trois obstacles les plus probables : personne ne chante, enveloppe illisible, salle bruyante. Préparer le sac.',
-'<b>Le matin même · 10 min · Vérifier.</b> Un « i » et un « o » devant le Spectre sonore. Téléphone chargé, micro autorisé, captures prêtes.']},
-{h:'Bien connaître l\'outil',l:[
-'Le Spectre sonore est dans FizziQ, Mesures, Microphone.',
-'Il prend une photo du son au moment du REC : il faut tenir la voyelle.',
-'Il affiche de 50 à 5 500 Hz. Une note grave y montre plus d\'harmoniques, donc une enveloppe plus lisible.',
-'Un micro-casque donne des mesures plus nettes.']},
-{h:'Obstacles tout au long de l\'atelier',l:[
-'<b>Moqueries sur une voix</b> : rappeler la règle, on commente l\'écran.',
-'<b>Rires, gêne</b> : normal au début, relancer par une manip courte.',
-'<b>Un seul téléphone</b> : un « maître des mesures » le tient.',
-'<b>Micro refusé, appli bloquée</b> : autoriser le micro, sinon les spectres de secours.',
-'<b>Décrochage</b> : une consigne à la fois, alterner manip courte et question.',
-'<b>En retard</b> : raccourcir la voyelle mystère, sauter les bonus. Garder la source, les harmoniques et le filtre.',
-'<b>En avance</b> : les bonus.']},
-{h:'Auto-test de l\'animateur',l:[
-'<b>Une harmonique ?</b> Un son à 2, 3, 4 fois la fréquence de la note, qui sonne en même temps qu\'elle.',
-'<b>Un formant ?</b> Une zone de fréquences que la bouche renforce. Les formants dessinent l\'enveloppe.',
-'<b>Que montre le spectre ?</b> Chaque pic est une fréquence présente ; sa hauteur dit sa force.',
-'<b>Pourquoi deux voyelles, même note, sonnent différemment ?</b> Même source, filtre différent.',
-'<b>Pourquoi l\'enveloppe ne bouge pas quand la note change ?</b> Elle dépend de la forme de la bouche, pas des cordes vocales.',
-'<b>Pourquoi le « i » paraît pauvre ?</b> Un formant très bas, un très haut : peu d\'harmoniques renforcées entre les deux.',
-'<b>Pourquoi chuchoter efface la note ?</b> Plus de vibration des cordes vocales : il reste un souffle, sans harmoniques.',
-'<b>Pourquoi l\'enveloppe est illisible sur une note aiguë ?</b> Les harmoniques sont trop espacées pour la dessiner.',
-'<b>Une octave ?</b> La même note, à une fréquence deux fois plus grande.']}],
-mat:[['Téléphone avec FizziQ, chargé','Spectre sonore et Fréquence fondamentale'],['Un micro-casque','en option'],['Ballons de baudruche','un par personne'],['Captures numérotées des spectres de secours'],['Feutres et tableau','pour tracer les enveloppes'],['Ordinateur + enceinte','pour le générateur'],['Bouteille d\'eau','pour les voix']],
-rule:'À tester avant : un « i » et un « o » se distinguent au Spectre sonore, et l\'enveloppe d\'un « o » se reconnaît sur deux notes. Vérifier avec l\'équipe que les ballons en latex sont autorisés.',
-links:[['https://www.chimera.audio','CHIMERA : un conduit vocal simulé dans le navigateur (en anglais)'],['studio-voix-demo.html','Studio voix : spectrogramme du micro, enregistrements et synthèse (marche hors ligne)'],['labo-voix.html','Le labo des voyelles : entendre et voir la source et le filtre'],['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)'],['https://fondation-lamap.org/defi-scientifique/aborder-les-signaux-sonores-au-college-4-activites-a-faire-avec-un-smartphone','La main à la pâte : 4 activités sur le son'],['https://fondation-lamap.org/sites/default/files/pdf/Defi-timbre-instrument-musique.pdf','La main à la pâte : défi le timbre d\'un instrument (PDF)'],['https://www.fizziq.org/','FizziQ'],['https://www.szynalski.com/tone-generator/','Générateur de son']]}
+{id:'voix',c:'#ff5a36',c2:'#c7381b',tc:W,st:'Fait',title:'Même note, deux voyelles',meta:'1 h · diaporama et spectrogramme en direct',slides:'diapo-voix.html',
+pari:'Si une note, c\'est une fréquence, un « i » et un « o » chantés sur la même note devraient sonner pareil. Pourtant, on les distingue tout de suite : qu\'est-ce qui manque à la règle ?',
+fil:[
+{h:'L\'énigme',q:'Pourquoi entend-on la différence entre un « i » et un « o » sur la même note ?',m:'Rappel des épisodes précédents, puis l\'animateur chante un « i » et un « o » sur la même note.',a:'La règle « une note = une fréquence » ne suffit pas.',cw:'Si ce n\'est pas la note, est-ce la vibration ?'},
+{h:'Le chuchotement',q:'Reconnaît-on encore les voyelles chuchotées ?',m:'On parie, puis on chuchote « i » et « ou ».',a:'Oui : la voyelle ne vient pas de la vibration.',cw:'Alors, à quoi sert la vibration ?'},
+{h:'La source',q:'Que donne la vibration des plis vocaux ?',m:'Main sur la gorge, col de ballon étiré, puis Studio voix en réglage Harmoniques : son pur, source seule, sirène au micro.',a:'La note, et avec elle 2, 3, 4… fois sa fréquence : les harmoniques.',cw:'La source fournit tout : qu\'est-ce qui fait la différence ?'},
+{h:'Le filtre',q:'Qu\'est-ce qui change entre « i » et « o » ?',m:'Glisser sans bruit de « i » à « ou », puis Studio voix en réglage Formants.',a:'La bouche renforce des zones, les formants : leur place fait la voyelle.',cw:'Donc on doit pouvoir lire une voyelle sur l\'écran'},
+{h:'Voyelles mystère',q:'Peut-on lire une voyelle sans l\'entendre ?',m:'Spectrogrammes sans nom : on parie, on justifie avec l\'écran, puis on écoute.',a:'Oui, avec la place des bandes sombres.',cw:'On peut revenir à l\'énigme'},
+{h:'L\'énigme résolue',q:'Pourquoi le « i » sonne-t-il plus pauvre que le « o » ?',m:'Chacun essaie d\'enrichir son « i », puis dernier défi : quatre spectrogrammes à reconnaître.',a:'Ses deux formants sont très éloignés : peu d\'harmoniques renforcées entre les deux.'}],
+ret:['Une voix = une source (les plis vocaux) + un filtre (la bouche).','La source donne la note et ses harmoniques, à 2, 3, 4… fois sa fréquence.','Le filtre renforce des zones, les formants : leur place fait la voyelle.','Changer de note déplace les harmoniques, changer de voyelle déplace les formants.'],
+extraT:'Pour aller plus loin',extra:['Les sons agréables : la physique dit ce qui rend un son riche ou rond, pas ce qui le rend beau pour chacun.','CHIMERA simule un conduit vocal avec vue en coupe : voix d\'enfant, de femme ou d\'homme.'],
+mat:[['Ordinateur + écran ou vidéoprojecteur','diaporama et Studio voix'],['Enceinte et micro'],['Un ballon de baudruche'],['Papier et crayons','pour le dernier défi'],['Tableau et feutres']],
+rule:'Le micro n\'enregistre rien, et on n\'y chante que si on veut. Tester le diaporama et le Studio voix sur l\'ordinateur de la salle avant.',
+links:[['diapo-voix.html','Le diaporama de l\'atelier'],['studio-voix-demo.html','Studio voix : spectrogramme du micro, enregistrements et synthèse (marche hors ligne)'],['labo-voix.html','Le labo des voyelles'],['https://www.chimera.audio','CHIMERA : un conduit vocal simulé (en anglais)'],['https://fondation-lamap.org/sites/default/files/upload/media/ressources/activites/fizziq/Defi_son-voyelle-pur-complexe.pdf','La main à la pâte : défi « Son pur ou complexe » (PDF)']]}
 ];
 
 const FIL={
@@ -326,7 +288,6 @@ experiences:[
 };
 AT.forEach(a=>{const f=FIL[a.id];if(!f)return;if(a.steps)a.steps.forEach((s,i)=>{if(f[i])[s.q,s.a,s.cw,s.c]=f[i]});else a.fil=f.map(x=>({h:x[0],q:x[1],a:x[2],cw:x[3]}))});
 const MANIP={
-voix:['Écouter un « i » et un « o » chantés sur la même note, puis parier.','Main sur la gorge, ballon qui couine, « mmm » devant FizziQ.','Spectre d\'un « o » tenu : compter les pics, calculer 2 fois, 3 fois la note.','Cinq voyelles sur la même note, tracer l\'enveloppe, puis une voyelle sur deux notes.','Retrouver la voyelle sur des spectres sans nom.','Chacun essaie d\'enrichir son « i » : note plus grave, bouche plus ouverte.','Schéma au tableau : source, filtre, voyelle. Bonus : diapason contre hautbois.'],
 ponts:['Construire un pont en guimauves et cure-dents.','Ajouter des pièces une à une.','Charger au milieu, puis de travers.','Regarder où le pont plie, dessus et dessous.','Déformer un carré de cure-dents, puis ajouter une diagonale.','Poser le pont sur des appuis étroits, puis larges.','Charger jusqu\'à la casse, repérer où ça lâche.','Renforcer le point faible, retester.'],
 iphone:['Objets fermés : hypothèses, pari sur les vis, bouton Home allumé puis éteint.','Ouvrir le capot du PC, sortir la RAM et le SSD.','Vis pentalobe, sèche-cheveux, ventouse, médiator.','Deux postes : démonter, scotcher chaque pièce sur un carton.','Chercher les pièces jumelles entre les deux cartons.','Compter les vis pour le pari.'],
 son:['Blind test de 5 sons.','Main sur la gorge, riz qui saute sur un saladier filmé.','Siffler grave puis aigu devant FizziQ, règle qui dépasse de la table.','Générateur de 8 000 à 20 000 Hz, main levée quand on n\'entend plus.','Classer des sons du plus faible au plus fort.'],
@@ -349,7 +310,7 @@ const extras=a=>(a.table?grid([HZ.map((n,i)=>i+1),HZ.map(n=>n[0]),HZ.map(n=>n[1]
 
 const full=a=>`
   <div class="top">
-   <div><span class="tag">${esc(a.st)}</span><h2>${esc(a.title)}</h2></div>
+   <div><span class="tag">${esc(a.st)}</span><h2>${esc(a.title)}</h2>${a.slides?`<a class="diapo" href="${esc(a.slides)}">▶ Le diaporama</a>`:''}</div>
    <p class="pari"><span>Le pari · ${esc(a.meta)}</span>${esc(a.pari)}</p>
   </div>
   <div class="cols">
